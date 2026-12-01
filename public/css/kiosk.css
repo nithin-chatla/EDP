@@ -1,0 +1,316 @@
+/* ==========================================================================
+   Passport Seva Kendra (PSK) - Kiosk & Intake Terminal Styles
+   Theme: White, Dark Blue (#002B49), and Yellow (#FFC72C)
+   ========================================================================== */
+
+.kiosk-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 24px;
+}
+
+.kiosk-form-card {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.kiosk-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.category-selector-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  grid-column: span 2;
+}
+
+.category-options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.category-radio-card {
+  position: relative;
+  background: #FFFFFF;
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+  cursor: pointer;
+  transition: all 0.15s ease-in-out;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.category-radio-card:hover {
+  border-color: var(--psk-navy);
+  background: #F8FAFC;
+}
+
+.category-radio-card.active {
+  border-color: var(--psk-navy);
+  background: #EFF6FF;
+  box-shadow: 0 0 0 1px var(--psk-navy);
+}
+
+.category-radio-card.tatkaal.active {
+  border-color: var(--psk-yellow-dark);
+  background: #FEF3C7;
+  box-shadow: 0 0 0 1px var(--psk-yellow-dark);
+}
+
+.category-badge-pill {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border-radius: 3px;
+  align-self: flex-start;
+}
+
+.category-radio-title {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--text-dark);
+}
+
+.category-radio-desc {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  line-height: 1.35;
+}
+
+/* Kiosk Queue Status Panel */
+.kiosk-status-card {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.kiosk-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.kiosk-metric-box {
+  background: #F8FAFC;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.metric-num {
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--psk-navy);
+  line-height: 1.1;
+}
+
+.metric-lbl {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 600;
+}
+
+/* Recent Tokens Issued List */
+.recent-tokens-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 380px;
+  overflow-y: auto;
+}
+
+.recent-token-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  background: #FFFFFF;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  transition: all 0.15s;
+}
+
+.recent-token-row:hover {
+  background: #F8FAFC;
+  border-color: var(--border-color);
+}
+
+.token-row-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.token-circle-badge {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  background: var(--psk-navy);
+}
+
+.token-circle-badge.tatkaal {
+  background: #D97706;
+  color: #FFFFFF;
+}
+
+.token-circle-badge.senior {
+  background: #6D28D9;
+  color: #FFFFFF;
+}
+
+.token-row-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.token-row-name {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.token-row-arn {
+  font-size: 0.72rem;
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+}
+
+/* Printable Token Receipt Slip (Thermal Paper Style) */
+.receipt-paper {
+  background: #FFFFFF;
+  color: #0F172A;
+  padding: 24px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-main);
+  max-width: 420px;
+  margin: 0 auto;
+  border: 2px dashed #94A3B8;
+  position: relative;
+}
+
+.receipt-header {
+  text-align: center;
+  border-bottom: 2px dashed #CBD5E1;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+}
+
+.receipt-emblem {
+  width: 38px;
+  height: 38px;
+  margin: 0 auto 6px;
+}
+
+.receipt-title {
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--psk-navy);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.receipt-subtitle {
+  font-size: 0.72rem;
+  color: #64748B;
+}
+
+.receipt-token-callout {
+  text-align: center;
+  background: #F8FAFC;
+  border: 2px solid var(--psk-navy);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+  margin-bottom: 14px;
+}
+
+.receipt-token-id {
+  font-family: var(--font-heading);
+  font-size: 3rem;
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: var(--psk-navy);
+  line-height: 1;
+}
+
+.receipt-category-tag {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 2px 10px;
+  background: var(--psk-navy);
+  color: var(--psk-yellow);
+  font-size: 0.72rem;
+  font-weight: 700;
+  border-radius: 3px;
+}
+
+.receipt-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+  margin-bottom: 14px;
+}
+
+.receipt-table td {
+  padding: 5px 0;
+  border-bottom: 1px solid #F1F5F9;
+}
+
+.receipt-table td:first-child {
+  color: #64748B;
+  font-weight: 500;
+}
+
+.receipt-table td:last-child {
+  text-align: right;
+  font-weight: 700;
+  color: #0F172A;
+}
+
+.receipt-barcode {
+  text-align: center;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 2px dashed #CBD5E1;
+}
+
+.receipt-barcode svg {
+  max-width: 100%;
+  height: 40px;
+}
+
+.receipt-footer-notes {
+  text-align: center;
+  font-size: 0.7rem;
+  color: #64748B;
+  margin-top: 8px;
+  line-height: 1.4;
+}
+
+@media (max-width: 900px) {
+  .kiosk-grid { grid-template-columns: 1fr; }
+  .category-options { grid-template-columns: 1fr; }
+  .kiosk-form-grid { grid-template-columns: 1fr; }
+  .category-selector-group { grid-column: span 1; }
+}

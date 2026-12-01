@@ -1,0 +1,198 @@
+/* ==========================================================================
+   Passport Seva Kendra (PSK) - Superintendent & Admin Module
+   Theme: White, Dark Blue (#002B49), and Yellow (#FFC72C)
+   ========================================================================== */
+
+.admin-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* KPI Banner */
+.kpi-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.kpi-card {
+  background: #FFFFFF;
+  border: 1px solid var(--border-color);
+  border-top: 4px solid var(--psk-navy);
+  border-radius: var(--radius-sm);
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-shadow: var(--shadow-card);
+}
+
+.kpi-card.blue { border-top-color: #0284C7; }
+.kpi-card.urgent { border-top-color: #DC2626; }
+.kpi-card.success { border-top-color: #15803D; }
+
+.kpi-icon-wrap {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.kpi-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.kpi-value {
+  font-family: var(--font-heading);
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: var(--psk-navy);
+  line-height: 1.1;
+}
+
+.kpi-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-top: 3px;
+  font-weight: 600;
+}
+
+/* 2-Column Split */
+.admin-split {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 24px;
+}
+
+/* Counter Management Grid */
+.counter-matrix-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.counter-manage-card {
+  background: #FFFFFF;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: all 0.15s;
+}
+
+.counter-manage-card:hover {
+  border-color: var(--psk-navy);
+  background: #F8FAFC;
+}
+
+.counter-manage-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.counter-manage-name {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 1.05rem;
+  color: var(--psk-navy);
+}
+
+.counter-manage-officer {
+  font-size: 0.8rem;
+  color: var(--text-body);
+}
+
+.counter-manage-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-light);
+}
+
+/* SLA Alerts Monitor */
+.sla-breach-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.sla-item {
+  background: #FEF2F2;
+  border: 1px solid #FCA5A5;
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sla-item-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sla-wait-time {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: #DC2626;
+  font-size: 0.85rem;
+}
+
+/* Audit Logs Table */
+.audit-table-wrap {
+  overflow-x: auto;
+}
+
+.audit-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+  border: 1px solid var(--border-color);
+}
+
+.audit-table th {
+  background: #F8FAFC;
+  padding: 10px 14px;
+  text-align: left;
+  font-weight: 700;
+  color: var(--psk-navy);
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  border-bottom: 2px solid var(--border-color);
+}
+
+.audit-table td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border-light);
+  color: var(--text-dark);
+}
+
+.audit-table tr:hover td {
+  background: #F8FAFC;
+}
+
+@media (max-width: 1100px) {
+  .kpi-row { grid-template-columns: repeat(2, 1fr); }
+  .admin-split { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 600px) {
+  .kpi-row { grid-template-columns: 1fr; }
+}

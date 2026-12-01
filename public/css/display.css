@@ -1,0 +1,325 @@
+/* ==========================================================================
+   Passport Seva Kendra (PSK) - Public TV Display Board (Digital Signage)
+   Theme: White, Dark Blue (#002B49), and Yellow (#FFC72C)
+   ========================================================================== */
+
+.display-board-container {
+  min-height: 100vh;
+  background: #001F3F;
+  color: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  font-family: var(--font-main);
+}
+
+/* TV Top Bar */
+.tv-top-bar {
+  background: var(--psk-navy);
+  border-bottom: 4px solid var(--psk-yellow);
+  padding: 16px 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.tv-brand {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.tv-emblem {
+  width: 54px;
+  height: 54px;
+}
+
+.tv-title-box h1 {
+  font-family: var(--font-heading);
+  font-size: 1.85rem;
+  font-weight: 800;
+  letter-spacing: -0.2px;
+  color: #FFFFFF;
+}
+
+.tv-title-box p {
+  font-size: 0.95rem;
+  color: var(--psk-yellow);
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.tv-clock-box {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.tv-time {
+  font-family: var(--font-heading);
+  font-size: 2.2rem;
+  font-weight: 900;
+  color: var(--psk-yellow);
+  letter-spacing: 1px;
+}
+
+.tv-date {
+  font-size: 0.85rem;
+  color: #CBD5E1;
+  text-align: right;
+}
+
+/* TV Body Split Screen */
+.tv-body {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 420px 1fr;
+  gap: 28px;
+  padding: 28px 36px;
+}
+
+/* Spotlight Calling Card (Crisp Pure White with Navy and Yellow) */
+.now-serving-spotlight {
+  background: #FFFFFF;
+  color: var(--text-dark);
+  border: 4px solid var(--psk-yellow);
+  border-radius: var(--radius-md);
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  position: relative;
+  overflow: hidden;
+}
+
+.spotlight-calling-flash {
+  position: absolute;
+  inset: 0;
+  border: 4px solid #F59E0B;
+  border-radius: var(--radius-md);
+  pointer-events: none;
+  opacity: 0;
+}
+
+.now-serving-spotlight.calling .spotlight-calling-flash {
+  animation: callFlash 2s ease-in-out infinite;
+}
+
+@keyframes callFlash {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 1; box-shadow: inset 0 0 30px rgba(245, 158, 11, 0.4); }
+}
+
+.spotlight-header {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--psk-navy);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.spotlight-token-wrap {
+  margin: 16px 0;
+}
+
+.spotlight-token-id {
+  font-family: var(--font-heading);
+  font-size: 5.5rem;
+  font-weight: 900;
+  letter-spacing: 3px;
+  line-height: 1;
+  color: var(--psk-navy);
+}
+
+.spotlight-category-badge {
+  display: inline-block;
+  font-size: 1rem;
+  font-weight: 800;
+  padding: 6px 18px;
+  border-radius: var(--radius-sm);
+  margin-top: 12px;
+  letter-spacing: 0.5px;
+}
+
+.spotlight-counter-target {
+  background: #F8FAFC;
+  border: 2px solid var(--psk-navy);
+  border-radius: var(--radius-sm);
+  padding: 20px;
+}
+
+.spotlight-arrow-icon {
+  font-size: 1.6rem;
+  color: #D97706;
+  margin-bottom: 4px;
+}
+
+.spotlight-counter-name {
+  font-family: var(--font-heading);
+  font-size: 2.2rem;
+  font-weight: 900;
+  color: var(--psk-navy);
+}
+
+.spotlight-stage-name {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+/* Right Matrix Columns (White Cards) */
+.tv-counters-matrix {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.tv-stage-column {
+  background: #FFFFFF;
+  color: var(--text-dark);
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+
+.tv-column-header {
+  padding: 16px;
+  border-bottom: 3px solid var(--border-color);
+  text-align: center;
+  background: #F8FAFC;
+}
+
+.tv-column-header.stage-a { border-bottom-color: #0284C7; }
+.tv-column-header.stage-b { border-bottom-color: var(--psk-yellow-dark); }
+.tv-column-header.stage-c { border-bottom-color: #15803D; }
+
+.tv-column-title {
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--psk-navy);
+}
+
+.tv-column-subtitle {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.tv-tokens-feed {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+  background: #FFFFFF;
+}
+
+.tv-token-entry {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  background: #F8FAFC;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  transition: all 0.2s;
+}
+
+.tv-token-entry.calling-active {
+  border-color: var(--psk-yellow-dark);
+  background: #FEF3C7;
+  box-shadow: 0 0 0 1px var(--psk-yellow-dark);
+}
+
+.tv-token-badge {
+  font-family: var(--font-heading);
+  font-size: 1.6rem;
+  font-weight: 900;
+  letter-spacing: 1px;
+  color: var(--psk-navy);
+}
+
+.tv-counter-pill {
+  font-size: 0.88rem;
+  font-weight: 800;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--psk-navy);
+  color: var(--psk-yellow);
+  white-space: nowrap;
+  letter-spacing: 0.3px;
+  display: inline-block;
+}
+
+/* Audio Status Pill */
+.audio-status-pill {
+  position: fixed;
+  bottom: 46px;
+  right: 36px;
+  background: var(--psk-navy);
+  border: 2px solid var(--psk-yellow);
+  border-radius: 30px;
+  padding: 8px 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.85rem;
+  color: #FFFFFF;
+  cursor: pointer;
+  z-index: 100;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+}
+
+/* Bottom Ticker */
+.news-ticker {
+  background: var(--psk-navy);
+  border-top: 2px solid var(--psk-yellow);
+  padding: 8px 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 0.82rem;
+  color: #FFFFFF;
+  overflow: hidden;
+}
+
+.ticker-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 800;
+  color: var(--psk-yellow);
+  white-space: nowrap;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.5px;
+}
+
+.ticker-track {
+  display: flex;
+  gap: 40px;
+  white-space: nowrap;
+  animation: tickerScroll 35s linear infinite;
+  color: #E2E8F0;
+}
+
+@keyframes tickerScroll {
+  0% { transform: translateX(100%); }
+  100% { transform: translateX(-100%); }
+}
+
+@media (max-width: 1200px) {
+  .tv-body { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 768px) {
+  .tv-counters-matrix { grid-template-columns: 1fr; }
+}

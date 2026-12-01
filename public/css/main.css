@@ -1,0 +1,525 @@
+/* ==========================================================================
+   Passport Seva Kendra (PSK) - Official Design System
+   Government of India • Ministry of External Affairs
+   Theme: White, Dark Blue (#002B49), and Golden Yellow (#FFC72C)
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap');
+
+:root {
+  /* Official Government of India Palette */
+  --psk-navy-dark: #001F3F;       /* Deep National Navy */
+  --psk-navy: #002B49;            /* Ashoka / MEA Navy Blue */
+  --psk-navy-light: #0A3D66;      /* Lighter Navy for hovers */
+  --psk-yellow: #FFC72C;          /* Official Passport Seva Yellow / Gold */
+  --psk-yellow-dark: #D99B00;     /* Darker Gold for borders & text */
+  --psk-yellow-light: #FFFBEB;    /* Light Yellow wash */
+  
+  /* National Tricolor Accents */
+  --saffron-gov: #FF671F;
+  --white-gov: #FFFFFF;
+  --green-gov: #046A38;
+  
+  /* Clean Light Theme Surfaces */
+  --bg-page: #F1F5F9;             /* Crisp Slate Gray Light Background */
+  --bg-card: #FFFFFF;             /* Pure White Cards */
+  --bg-subtle: #F8FAFC;           /* Off-White Table & Section Headers */
+  --bg-input: #FFFFFF;            /* Pure White Inputs */
+  
+  /* Borders & Dividers */
+  --border-color: #CBD5E1;        /* Clean visible border */
+  --border-light: #E2E8F0;
+  --border-dark: #94A3B8;
+  --border-navy: #002B49;
+  --border-yellow: #FFC72C;
+  
+  /* Typography Colors */
+  --text-dark: #0F172A;           /* Primary Heading & Body Text (High Contrast) */
+  --text-body: #334155;           /* Secondary Description Text */
+  --text-muted: #64748B;          /* Labels & Hints */
+  --text-white: #FFFFFF;
+  --text-yellow: #B45309;
+  
+  /* Status Colors */
+  --status-normal-bg: #E0F2FE;
+  --status-normal-text: #0369A1;
+  --status-tatkaal-bg: #FEF3C7;
+  --status-tatkaal-text: #B45309;
+  --status-senior-bg: #EDE9FE;
+  --status-senior-text: #6D28D9;
+  --status-success-bg: #DCFCE7;
+  --status-success-text: #15803D;
+  --status-danger-bg: #FEE2E2;
+  --status-danger-text: #B91C1C;
+  
+  /* Fonts */
+  --font-main: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-heading: 'Outfit', 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+  
+  /* Geometry */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-hover: 0 4px 12px rgba(0, 43, 73, 0.12);
+  --shadow-modal: 0 20px 45px rgba(0, 31, 63, 0.25);
+}
+
+/* Reset & Global */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-main);
+  background-color: var(--bg-page);
+  color: var(--text-dark);
+  min-height: 100vh;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Top National Tricolor Stripe */
+.tricolor-stripe {
+  height: 4px;
+  width: 100%;
+  background: linear-gradient(90deg, #FF671F 0%, #FF671F 33.33%, #FFFFFF 33.33%, #FFFFFF 66.66%, #046A38 66.66%, #046A38 100%);
+}
+
+/* Official Government Top Header */
+.official-header {
+  background: #FFFFFF;
+  border-bottom: 1px solid var(--border-color);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.official-header-top {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.brand-section {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.emblem-wrapper {
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.emblem-svg {
+  width: 48px;
+  height: 48px;
+}
+
+.brand-text h1 {
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--psk-navy);
+  line-height: 1.15;
+  letter-spacing: -0.2px;
+}
+
+.brand-text .hindi-sub {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--psk-yellow-dark);
+  letter-spacing: 0.5px;
+}
+
+.brand-text .dept-title {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.station-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--psk-yellow-light);
+  border: 1px solid var(--psk-yellow-dark);
+  color: #78350F;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 20px;
+  margin-top: 2px;
+}
+
+.station-pill .pulse-dot {
+  width: 6px;
+  height: 6px;
+  background: #16A34A;
+  border-radius: 50%;
+}
+
+/* Header Right Actions */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.clock-widget {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--psk-navy);
+  padding: 0 12px;
+  border-right: 1px solid var(--border-color);
+}
+
+.clock-widget .time {
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.clock-widget .date {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+/* Secondary Navigation Bar (Navy Blue) */
+.gov-nav-bar {
+  background: var(--psk-navy);
+  color: #FFFFFF;
+}
+
+.gov-nav-inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.gov-nav-links {
+  display: flex;
+  list-style: none;
+  gap: 2px;
+  overflow-x: auto;
+}
+
+.gov-nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 18px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #E2E8F0;
+  text-decoration: none;
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.gov-nav-link:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #FFFFFF;
+}
+
+.gov-nav-link.active {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--psk-yellow);
+  border-bottom-color: var(--psk-yellow);
+}
+
+.nav-user-indicator {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.8rem;
+  color: #E2E8F0;
+}
+
+.officer-badge-nav {
+  background: rgba(255, 199, 44, 0.15);
+  border: 1px solid var(--psk-yellow);
+  color: var(--psk-yellow);
+  padding: 3px 8px;
+  border-radius: var(--radius-sm);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+/* Main Container */
+.main-content {
+  max-width: 1440px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 28px 24px 60px;
+}
+
+/* Cards & Panels (Crisp Pure White) */
+.psk-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  box-shadow: var(--shadow-card);
+  transition: box-shadow 0.2s;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--border-light);
+}
+
+.card-title {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--psk-navy);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.card-title svg {
+  color: var(--psk-yellow-dark);
+}
+
+/* Buttons (Executive Style) */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-main);
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 9px 18px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.15s ease-in-out;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  background: var(--psk-navy);
+  color: #FFFFFF;
+  border-color: var(--psk-navy-dark);
+}
+.btn-primary:hover {
+  background: var(--psk-navy-light);
+  box-shadow: 0 2px 6px rgba(0, 43, 73, 0.25);
+}
+
+.btn-yellow {
+  background: var(--psk-yellow);
+  color: #001F3F;
+  border-color: var(--psk-yellow-dark);
+  font-weight: 700;
+}
+.btn-yellow:hover {
+  background: #E5B200;
+  box-shadow: 0 2px 6px rgba(217, 155, 0, 0.35);
+}
+
+.btn-secondary {
+  background: #FFFFFF;
+  border: 1px solid var(--border-color);
+  color: var(--text-dark);
+}
+.btn-secondary:hover {
+  background: var(--bg-subtle);
+  border-color: var(--border-dark);
+}
+
+.btn-success {
+  background: #15803D;
+  color: #FFFFFF;
+}
+.btn-success:hover {
+  background: #166534;
+}
+
+.btn-danger {
+  background: #DC2626;
+  color: #FFFFFF;
+}
+.btn-danger:hover {
+  background: #B91C1C;
+}
+
+.btn-sm {
+  padding: 6px 12px;
+  font-size: 0.78rem;
+}
+
+.btn-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  background: #FFFFFF;
+  border: 1px solid var(--border-color);
+  color: var(--text-dark);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 1rem;
+}
+.btn-icon:hover {
+  background: var(--bg-subtle);
+  border-color: var(--psk-navy);
+}
+
+/* Form Controls (High Contrast White) */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-dark);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.form-input, .form-select, textarea.form-input {
+  background: #FFFFFF;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  font-size: 0.9rem;
+  font-family: var(--font-main);
+  color: var(--text-dark);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.form-input:focus, .form-select:focus, textarea.form-input:focus {
+  outline: none;
+  border-color: var(--psk-navy);
+  box-shadow: 0 0 0 3px rgba(0, 43, 73, 0.12);
+}
+
+/* Badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px;
+  border-radius: var(--radius-sm);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.badge-tatkaal {
+  background: var(--status-tatkaal-bg);
+  color: var(--status-tatkaal-text);
+  border: 1px solid #FCD34D;
+}
+
+.badge-senior {
+  background: var(--status-senior-bg);
+  color: var(--status-senior-text);
+  border: 1px solid #DDD6FE;
+}
+
+.badge-normal {
+  background: var(--status-normal-bg);
+  color: var(--status-normal-text);
+  border: 1px solid #BAE6FD;
+}
+
+.badge-inservice {
+  background: var(--status-success-bg);
+  color: var(--status-success-text);
+  border: 1px solid #86EFAC;
+}
+
+.badge-waiting {
+  background: #FEF9C3;
+  color: #854D0E;
+  border: 1px solid #FDE047;
+}
+
+.badge-hold {
+  background: #FEE2E2;
+  color: #991B1B;
+  border: 1px solid #FCA5A5;
+}
+
+/* Modals */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 31, 63, 0.6);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.modal-content {
+  background: #FFFFFF;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  max-width: 580px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: var(--shadow-modal);
+  position: relative;
+}
+
+/* Utilities */
+.text-navy { color: var(--psk-navy); }
+.text-gold { color: var(--psk-yellow-dark); }
+.text-green { color: #15803D; }
+.text-urgent { color: #DC2626; }
+.text-mono { font-family: var(--font-mono); }
+.flex-between { display: flex; align-items: center; justify-content: space-between; }
+.flex-gap-sm { display: flex; gap: 8px; }
+.flex-gap-md { display: flex; gap: 16px; }
+
+@media (max-width: 900px) {
+  .official-header-top { flex-direction: column; align-items: flex-start; }
+  .clock-widget { display: none; }
+  .main-content { padding: 16px 12px 40px; }
+}

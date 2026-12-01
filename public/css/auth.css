@@ -1,0 +1,142 @@
+/* ==========================================================================
+   Passport Seva Kendra (PSK) - Official Officer Authentication Styles
+   Theme: White, Dark Blue, and Yellow
+   ========================================================================== */
+
+.auth-wrapper {
+  min-height: calc(100vh - 180px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+.auth-card {
+  max-width: 520px;
+  width: 100%;
+  background: #FFFFFF;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  box-shadow: 0 4px 20px rgba(0, 43, 73, 0.08);
+  overflow: hidden;
+}
+
+/* Card Navy Header */
+.auth-card-header {
+  background: var(--psk-navy);
+  color: #FFFFFF;
+  padding: 24px;
+  text-align: center;
+  border-bottom: 4px solid var(--psk-yellow);
+}
+
+.auth-emblem-seal {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 10px;
+}
+
+.auth-card-title {
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: -0.2px;
+  color: #FFFFFF;
+}
+
+.auth-card-subtitle {
+  font-size: 0.78rem;
+  color: #CBD5E1;
+  margin-top: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Card Body & Form */
+.auth-card-body {
+  padding: 32px 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* CAPTCHA Container */
+.captcha-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.captcha-display {
+  background: #F8FAFC;
+  border: 2px dashed #94A3B8;
+  border-radius: var(--radius-sm);
+  padding: 8px 16px;
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: 4px;
+  color: var(--psk-navy);
+  user-select: none;
+  cursor: pointer;
+  text-decoration: line-through;
+  text-align: center;
+  min-width: 130px;
+}
+
+.captcha-display:hover {
+  background: #FFFBEB;
+  border-color: var(--psk-yellow-dark);
+}
+
+/* Reference Directory Box */
+.auth-ref-box {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+  font-size: 0.75rem;
+}
+
+.auth-ref-title {
+  font-weight: 700;
+  color: var(--psk-navy);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.auth-ref-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.auth-ref-table td {
+  padding: 4px 6px;
+  border-bottom: 1px solid #E2E8F0;
+  color: var(--text-body);
+}
+
+.auth-ref-table tr:hover td {
+  background: #FFFBEB;
+  cursor: pointer;
+}
+
+.auth-ref-table td:first-child {
+  font-weight: 600;
+  color: var(--psk-navy);
+}
+
+.auth-ref-table td:last-child {
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+}

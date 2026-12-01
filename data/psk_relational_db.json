@@ -1,0 +1,1924 @@
+{
+  "version": "2.0.0",
+  "roles": [
+    {
+      "role_code": "ADMIN",
+      "role_name": "Station Superintendent",
+      "stage": null,
+      "description": "Overall Station In-Charge, SLA monitoring, and dynamic counter reallocation"
+    },
+    {
+      "role_code": "RECEPTION",
+      "role_name": "Token Issuance Officer",
+      "stage": null,
+      "description": "Applicant check-in, priority verification, and token printing"
+    },
+    {
+      "role_code": "OFFICER_A",
+      "role_name": "Biometrics & Digitization Officer",
+      "stage": "A",
+      "description": "ICAO photograph capture, 10-finger biometric enrollment, and document upload"
+    },
+    {
+      "role_code": "OFFICER_B",
+      "role_name": "Verification Officer (APO)",
+      "stage": "B",
+      "description": "Original document scrutiny and police verification route assessment"
+    },
+    {
+      "role_code": "OFFICER_C",
+      "role_name": "Granting Officer (DPO)",
+      "stage": "C",
+      "description": "Statutory passport granting authority under Passports Act 1967"
+    }
+  ],
+  "users": [
+    {
+      "id": 1,
+      "username": "admin",
+      "password_hash": "$2b$10$BXWk/3RbVo/e/2wmMHyAMO4PQVjvb42mNqDdKiEiXZQP4/To67Zym",
+      "full_name": "Rajeev Menon",
+      "designation": "Senior Superintendent of Passports",
+      "email": "rajeev.menon@passportindia.gov.in",
+      "role_code": "ADMIN",
+      "station_code": "DEL-01",
+      "default_counter": null,
+      "is_active": true
+    },
+    {
+      "id": 2,
+      "username": "reception",
+      "password_hash": "$2b$10$BXWk/3RbVo/e/2wmMHyAMO9G/JmAfBrC/JFA34HmUuOiiPbeWgM4e",
+      "full_name": "Sunil Narang",
+      "designation": "Senior Triage Officer",
+      "email": "sunil.narang@passportindia.gov.in",
+      "role_code": "RECEPTION",
+      "station_code": "DEL-01",
+      "default_counter": "KIOSK-01",
+      "is_active": true
+    },
+    {
+      "id": 3,
+      "username": "officer_a",
+      "password_hash": "$2b$10$BXWk/3RbVo/e/2wmMHyAMOSagt66mrxum2SOzvZG5VMlMIpj7oIk.",
+      "full_name": "Vikram Malhotra",
+      "designation": "Biometric Enrollment Officer",
+      "email": "vikram.m@passportindia.gov.in",
+      "role_code": "OFFICER_A",
+      "station_code": "DEL-01",
+      "default_counter": "A-01",
+      "is_active": true
+    },
+    {
+      "id": 4,
+      "username": "officer_b",
+      "password_hash": "$2b$10$BXWk/3RbVo/e/2wmMHyAMOSagt66mrxum2SOzvZG5VMlMIpj7oIk.",
+      "full_name": "Rajeshwar Singh",
+      "designation": "Assistant Passport Officer (APO)",
+      "email": "rajeshwar.s@passportindia.gov.in",
+      "role_code": "OFFICER_B",
+      "station_code": "DEL-01",
+      "default_counter": "B-01",
+      "is_active": true
+    },
+    {
+      "id": 5,
+      "username": "officer_c",
+      "password_hash": "$2b$10$BXWk/3RbVo/e/2wmMHyAMOSagt66mrxum2SOzvZG5VMlMIpj7oIk.",
+      "full_name": "Harish Chandra",
+      "designation": "Deputy Passport Officer (DPO)",
+      "email": "harish.c@passportindia.gov.in",
+      "role_code": "OFFICER_C",
+      "station_code": "DEL-01",
+      "default_counter": "C-01",
+      "is_active": true
+    }
+  ],
+  "counters": [
+    {
+      "id": "A-01",
+      "counter_name": "Counter A-01",
+      "stage": "C",
+      "stage_name": "Granting Officer (GO)",
+      "assigned_officer": "Vikram Malhotra",
+      "status": "BUSY",
+      "current_token_id": "T-107",
+      "token_count_today": 10,
+      "currentTokenId": "T-107",
+      "tokenCountToday": 10
+    },
+    {
+      "id": "A-02",
+      "counter_name": "Counter A-02",
+      "stage": "A",
+      "stage_name": "Biometrics & Document Digitization",
+      "assigned_officer": "Neha Sharma",
+      "status": "BUSY",
+      "current_token_id": "T-102",
+      "token_count_today": 1,
+      "currentTokenId": "T-102",
+      "tokenCountToday": 1
+    },
+    {
+      "id": "A-03",
+      "counter_name": "Counter A-03",
+      "stage": "A",
+      "stage_name": "Biometrics & Document Digitization",
+      "assigned_officer": "Deepak Verma",
+      "status": "BUSY",
+      "current_token_id": "N-306",
+      "token_count_today": 11,
+      "currentTokenId": "N-306",
+      "tokenCountToday": 11
+    },
+    {
+      "id": "B-01",
+      "counter_name": "Counter B-01",
+      "stage": "B",
+      "stage_name": "Verification Officer (VO)",
+      "assigned_officer": "Rajeshwar Singh (APO)",
+      "status": "AVAILABLE",
+      "current_token_id": null,
+      "token_count_today": 3,
+      "currentTokenId": null,
+      "tokenCountToday": 3
+    },
+    {
+      "id": "B-02",
+      "counter_name": "Counter B-02",
+      "stage": "B",
+      "stage_name": "Verification Officer (VO)",
+      "assigned_officer": "Sunita Deshmukh (APO)",
+      "status": "BUSY",
+      "current_token_id": "T-101",
+      "token_count_today": 3,
+      "currentTokenId": "T-101",
+      "tokenCountToday": 3
+    },
+    {
+      "id": "C-01",
+      "counter_name": "Counter C-01",
+      "stage": "C",
+      "stage_name": "Granting Officer (GO)",
+      "assigned_officer": "Harish Chandra (DPO)",
+      "status": "AVAILABLE",
+      "current_token_id": null,
+      "token_count_today": 3,
+      "currentTokenId": null,
+      "tokenCountToday": 3
+    },
+    {
+      "id": "C-02",
+      "counter_name": "Counter C-02",
+      "stage": "C",
+      "stage_name": "Granting Officer (GO)",
+      "assigned_officer": "Kavita Nair (RPO)",
+      "status": "BUSY",
+      "current_token_id": "N-301",
+      "token_count_today": 3,
+      "currentTokenId": "N-301",
+      "tokenCountToday": 3
+    }
+  ],
+  "tokens": [
+    {
+      "id": "N-306",
+      "number": 306,
+      "token_number": 306,
+      "prefix": "N",
+      "token_prefix": "N",
+      "category": "NORMAL",
+      "priority": "NORMAL",
+      "arn": "ARN-26859722655",
+      "applicantName": "Chatla Nithin",
+      "applicant_name": "Chatla Nithin",
+      "applicantPhone": "+91 981066565",
+      "applicant_phone": "+91 981066565",
+      "applicantEmail": "applicant@passportindia.gov.in",
+      "applicant_email": "applicant@passportindia.gov.in",
+      "serviceType": "Fresh Passport (60 Pages Jumbo Booklet)",
+      "service_type": "Fresh Passport (60 Pages Jumbo Booklet)",
+      "appointmentTime": "02:42:37 pm",
+      "appointment_time": "02:42:37 pm",
+      "createdAt": 1793092357299,
+      "created_at": 1793092357299,
+      "createdTimeStr": "02:42:37 pm",
+      "calledAt": 1793092357299,
+      "called_at": 1793092357299,
+      "currentStage": "A",
+      "current_stage": "A",
+      "status": "CALLED",
+      "counterId": "A-03",
+      "counter_id": "A-03",
+      "assignedCounterName": "Counter A-03",
+      "assignedOfficer": "Deepak Verma",
+      "assignedTime": "02:42:37 pm",
+      "documents": {
+        "aadhaar": {
+          "verified": false,
+          "name": "Aadhaar Card"
+        },
+        "addressProof": {
+          "verified": false,
+          "name": "Address Proof"
+        },
+        "dobProof": {
+          "verified": false,
+          "name": "Date of Birth Proof"
+        },
+        "annexureF": null
+      },
+      "biometrics": {
+        "photoCaptured": false,
+        "fingerprintQuality": 0,
+        "signatureCaptured": false
+      },
+      "voNotes": "",
+      "policeVerificationType": "PRE",
+      "police_verification_type": "PRE",
+      "fileNumber": null,
+      "file_number": null,
+      "grantStatus": "PENDING",
+      "grant_status": "PENDING",
+      "stageHistory": [
+        {
+          "stage": "KIOSK",
+          "counterId": "KIOSK-01",
+          "time": 1793092357299,
+          "action": "TOKEN_ISSUED",
+          "details": "Assigned directly to Counter A-03 (02:42:37 pm)"
+        }
+      ]
+    },
+    {
+      "id": "S-203",
+      "number": 203,
+      "token_number": 203,
+      "prefix": "S",
+      "token_prefix": "S",
+      "category": "SENIOR_CITIZEN",
+      "priority": "HIGH",
+      "arn": "ARN-267966861967",
+      "applicantName": "Chatla Nithin",
+      "applicant_name": "Chatla Nithin",
+      "applicantPhone": "+91 98",
+      "applicant_phone": "+91 98",
+      "applicantEmail": "applicant@passportindia.gov.in",
+      "applicant_email": "applicant@passportindia.gov.in",
+      "serviceType": "Fresh Passport (36 Pages Ordinary)",
+      "service_type": "Fresh Passport (36 Pages Ordinary)",
+      "appointmentTime": "02:12:01 pm",
+      "appointment_time": "02:12:01 pm",
+      "createdAt": 1793090521430,
+      "created_at": 1793090521430,
+      "createdTimeStr": "02:12:01 pm",
+      "calledAt": 1793090521430,
+      "called_at": 1793090521430,
+      "currentStage": "B",
+      "current_stage": "B",
+      "status": "WAITING",
+      "counterId": "B-01",
+      "counter_id": "B-01",
+      "assignedCounterName": "Counter B-01",
+      "assignedOfficer": "Rajeshwar Singh (APO)",
+      "assignedTime": "02:12:01 pm",
+      "documents": {
+        "aadhaar": {
+          "verified": true,
+          "name": "Aadhaar Card"
+        },
+        "addressProof": {
+          "verified": true,
+          "name": "Address Proof"
+        },
+        "dobProof": {
+          "verified": true,
+          "name": "Date of Birth Proof"
+        },
+        "annexureF": null
+      },
+      "biometrics": {
+        "photoCaptured": true,
+        "fingerprintQuality": 98,
+        "signatureCaptured": true
+      },
+      "voNotes": "",
+      "policeVerificationType": "PRE",
+      "police_verification_type": "PRE",
+      "fileNumber": null,
+      "file_number": null,
+      "grantStatus": "PENDING",
+      "grant_status": "PENDING",
+      "stageHistory": [
+        {
+          "stage": "KIOSK",
+          "counterId": "KIOSK-01",
+          "time": 1793090521430,
+          "action": "TOKEN_ISSUED",
+          "details": "Assigned directly to Counter A-03 (02:12:01 pm)"
+        },
+        {
+          "stage": "A",
+          "counterId": "A-03",
+          "completedAt": 1793090590770,
+          "action": "STAGE_A_COMPLETED",
+          "details": "Forwarded to Counter B-01 (Rajeshwar Singh (APO))"
+        }
+      ]
+    },
+    {
+      "id": "S-202",
+      "number": 202,
+      "token_number": 202,
+      "prefix": "S",
+      "token_prefix": "S",
+      "category": "SENIOR_CITIZEN",
+      "priority": "HIGH",
+      "arn": "ARN-266373569317",
+      "applicantName": "Chatla Nithin",
+      "applicant_name": "Chatla Nithin",
+      "applicantPhone": "+91 98",
+      "applicant_phone": "+91 98",
+      "applicantEmail": "applicant@passportindia.gov.in",
+      "applicant_email": "applicant@passportindia.gov.in",
+      "serviceType": "Fresh Passport (60 Pages Jumbo Booklet)",
+      "service_type": "Fresh Passport (60 Pages Jumbo Booklet)",
+      "appointmentTime": "09:18:43 am",
+      "appointment_time": "09:18:43 am",
+      "createdAt": 1793072923412,
+      "created_at": 1793072923412,
+      "createdTimeStr": "09:18:43 am",
+      "calledAt": 1793072995290,
+      "called_at": 1793072995290,
+      "currentStage": "B",
+      "current_stage": "B",
+      "status": "WAITING",
+      "counterId": "B-01",
+      "counter_id": "B-01",
+      "assignedCounterName": "Counter B-01",
+      "assignedOfficer": "Rajeshwar Singh (APO)",
+      "assignedTime": "09:18:43 am",
+      "documents": {
+        "aadhaar": {
+          "verified": false,
+          "name": "Aadhaar Card"
+        },
+        "addressProof": {
+          "verified": false,
+          "name": "Address Proof"
+        },
+        "dobProof": {
+          "verified": false,
+          "name": "Date of Birth Proof"
+        },
+        "annexureF": null
+      },
+      "biometrics": {
+        "photoCaptured": true,
+        "fingerprintQuality": 98,
+        "signatureCaptured": true
+      },
+      "voNotes": "",
+      "policeVerificationType": "PRE",
+      "police_verification_type": "PRE",
+      "fileNumber": null,
+      "file_number": null,
+      "grantStatus": "PENDING",
+      "grant_status": "PENDING",
+      "stageHistory": [
+        {
+          "stage": "KIOSK",
+          "counterId": "KIOSK-01",
+          "time": 1793072923412,
+          "action": "TOKEN_ISSUED",
+          "details": "Assigned directly to Counter A-02 (09:18:43 am)"
+        },
+        {
+          "stage": "A",
+          "counterId": "A",
+          "completedAt": 1793073008486,
+          "action": "STAGE_A_COMPLETED",
+          "details": "Forwarded to Counter B-01 (Rajeshwar Singh (APO))"
+        }
+      ]
+    },
+    {
+      "id": "S-201",
+      "number": 201,
+      "token_number": 201,
+      "prefix": "S",
+      "token_prefix": "S",
+      "category": "SENIOR_CITIZEN",
+      "priority": "HIGH",
+      "arn": "ARN-262410734764",
+      "applicantName": "Chatla Nithin",
+      "applicant_name": "Chatla Nithin",
+      "applicantPhone": "+91 98",
+      "applicant_phone": "+91 98",
+      "applicantEmail": "applicant@passportindia.gov.in",
+      "applicant_email": "applicant@passportindia.gov.in",
+      "serviceType": "Fresh Passport (36 Pages Ordinary)",
+      "service_type": "Fresh Passport (36 Pages Ordinary)",
+      "appointmentTime": "09:18:30 am",
+      "appointment_time": "09:18:30 am",
+      "createdAt": 1793072910774,
+      "created_at": 1793072910774,
+      "createdTimeStr": "09:18:30 am",
+      "calledAt": 1796095412365,
+      "called_at": 1793072910774,
+      "currentStage": "C",
+      "current_stage": "C",
+      "status": "COMPLETED",
+      "counterId": "C-01",
+      "counter_id": "C-01",
+      "assignedCounterName": "Counter C-01",
+      "assignedOfficer": "Harish Chandra (DPO)",
+      "assignedTime": "09:18:30 am",
+      "documents": {
+        "aadhaar": {
+          "verified": false,
+          "name": "Aadhaar Card"
+        },
+        "addressProof": {
+          "verified": false,
+          "name": "Address Proof"
+        },
+        "dobProof": {
+          "verified": false,
+          "name": "Date of Birth Proof"
+        },
+        "annexureF": null
+      },
+      "biometrics": {
+        "photoCaptured": true,
+        "fingerprintQuality": 98,
+        "signatureCaptured": true
+      },
+      "voNotes": "Original physical documents scrutinized and verified against central records. No adverse flags found in immigration database.",
+      "policeVerificationType": "PRE",
+      "police_verification_type": "PRE",
+      "fileNumber": "DEL80102489/26",
+      "file_number": "DEL80102489/26",
+      "grantStatus": "GRANTED",
+      "grant_status": "GRANTED",
+      "stageHistory": [
+        {
+          "stage": "KIOSK",
+          "counterId": "KIOSK-01",
+          "time": 1793072910774,
+          "action": "TOKEN_ISSUED",
+          "details": "Assigned directly to Counter A-03 (09:18:30 am)"
+        },
+        {
+          "stage": "A",
+          "counterId": "A-03",
+          "completedAt": 1793072963033,
+          "action": "STAGE_A_COMPLETED",
+          "details": "Forwarded to Counter B-01 (Rajeshwar Singh (APO))"
+        },
+        {
+          "stage": "B",
+          "counterId": "B-01",
+          "completedAt": 1796095412365,
+          "action": "STAGE_B_COMPLETED",
+          "details": "Scrutiny passed. Forwarded to Counter C-01 (Harish Chandra (DPO))"
+        },
+        {
+          "stage": "C",
+          "counterId": "C-01",
+          "completedAt": 1796095418728,
+          "action": "PASSPORT_GRANTED",
+          "details": "File Number DEL80102489/26 issued"
+        }
+      ],
+      "completedAt": 1796095418728,
+      "completed_at": 1796095418728,
+      "grantRemarks": "Approved for issuance of 36-page Ordinary Passport booklet under Passports Act, 1967."
+    },
+    {
+      "id": "T-107",
+      "number": 107,
+      "token_number": 107,
+      "prefix": "T",
+      "token_prefix": "T",
+      "category": "TATKAAL",
+      "priority": "HIGH",
+      "arn": "ARN-267404627554",
+      "applicantName": "Pooja Hegde",
+      "applicant_name": "Pooja Hegde",
+      "applicantPhone": "9988776655",
+      "applicant_phone": "9988776655",
+      "applicantEmail": "applicant@passportindia.gov.in",
+      "applicant_email": "applicant@passportindia.gov.in",
+      "serviceType": "Fresh Passport (36 Pages Ordinary)",
+      "service_type": "Fresh Passport (36 Pages Ordinary)",
+      "appointmentTime": "12:46:33 am",
+      "appointment_time": "12:46:33 am",
+      "createdAt": 1793042193999,
+      "created_at": 1793042193999,
+      "createdTimeStr": "12:46:33 am",
+      "calledAt": 1793042193999,
+      "called_at": 1793042193999,
+      "currentStage": "A",
+      "current_stage": "A",
+      "status": "CALLED",
+      "counterId": "A-01",
+      "counter_id": "A-01",
+      "assignedCounterName": "Counter A-01",
+      "assignedOfficer": "Vikram Malhotra",
+      "assignedTime": "12:46:33 am",
+      "documents": {
+        "aadhaar": {
+          "verified": false,
+          "name": "Aadhaar Card"
+        },
+        "addressProof": {
+          "verified": false,
+          "name": "Address Proof"
+        },
+        "dobProof": {
+          "verified": false,
+          "name": "Date of Birth Proof"
+        },
+        "annexureF": {
+          "verified": false,
+          "name": "Annexure F"
+        }
+      },
+      "biometrics": {
+        "photoCaptured": false,
+        "fingerprintQuality": 0,
+        "signatureCaptured": false
+      },
+      "voNotes": "",
+      "policeVerificationType": "POST",
+      "police_verification_type": "POST",
+      "fileNumber": null,
+      "file_number": null,
+      "grantStatus": "PENDING",
+      "grant_status": "PENDING",
+      "stageHistory": [
+        {
+          "stage": "KIOSK",
+          "counterId": "KIOSK-01",
+          "time": 1793042193999,
+          "action": "TOKEN_ISSUED",
+          "details": "Assigned directly to Counter A-01 (12:46:33 am)"
+        }
+      ]
+    },
+    {
+      "id": "N-305",
+      "number": 305,
+      "token_number": 305,
+      "prefix": "N",
+      "token_prefix": "N",
+      "category": "NORMAL",
+      "priority": "NORMAL",
+      "arn": "ARN-261672554085",
+      "applicantName": "Deepak Choudhary",
+      "applicant_name": "Deepak Choudhary",
+      "applicantPhone": "+91 91234 56789",
+      "applicant_phone": "+91 91234 56789",
+      "applicantEmail": "applicant@passportindia.gov.in",
+      "applicant_email": "applicant@passportindia.gov.in",
+      "serviceType": "Re-issue / Expired Passport",
+      "service_type": "Re-issue / Expired Passport",
+      "appointmentTime": "12:38:56 am",
+      "appointment_time": "12:38:56 am",
+      "createdAt": 1793041736169,
+      "created_at": 1793041736169,
+      "createdTimeStr": "12:38:56 am",
+      "calledAt": 1793041736169,
+      "called_at": 1793041736169,
+      "currentStage": "B",
+      "current_stage": "B",
+      "status": "WAITING",
+      "counterId": "A-01",
+      "counter_id": "A-01",
+      "assignedCounterName": "Counter A-01",
+      "assignedOfficer": "Vikram Malhotra",
+      "assignedTime": "12:38:56 am",
+      "documents": {
+        "aadhaar": {
+          "verified": false,
+          "name": "Aadhaar Card"
+        },
+        "addressProof": {
+          "verified": false,
+          "name": "Address Proof"
+        },
+        "dobProof": {
+          "verified": false,
+          "name": "Date of Birth Proof"
+        },
+        "annexureF": null
+      },
+      "biometrics": {
+        "photoCaptured": false,
+        "fingerprintQuality": 0,
+        "signatureCaptured": false
+      },
+      "voNotes": "",
+      "policeVerificationType": "PRE",
+      "police_verification_type": "PRE",
+      "fileNumber": null,
+      "file_number": null,
+      "grantStatus": "PENDING",
+      "grant_status": "PENDING",
+      "stageHistory": [
+        {
+          "stage": "KIOSK",
+          "counterId": "KIOSK-01",
+          "time": 1793041736169,
+          "action": "TOKEN_ISSUED",
+          "details": "Assigned directly to Counter A-01 (12:38:56 am)"
+        },
+        {
+          "stage": "A",
+          "counterId": "A-01",
+          "time": 1793041736174,
+          "action": "ESCALATED_TO_SUPERINTENDENT",
+          "details": "Suspected Impersonation / Document Tampering"
+        },
+        {
+          "stage": "B",
+          "counterId": "SUPERINTENDENT",
+          "time": 1793041736179,
+          "action": "ESCALATION_RESOLVED",
+          "details": "Identity confirmed via UIDAI biometric authentication. Authorized to proceed with VO scrutiny."
+        }
+      ],
+      "escalationReason": "Suspected Impersonation / Document Tampering",
+      "escalatedBy": "Counter A-03",
+      "escalatedAt": 1793041736174,
+      "escalatedTimeStr": "12:38:56 am",
+      "escalationResolution": "Identity confirmed via UIDAI biometric authentication. Authorized to proceed with VO scrutiny.",
+      "resolvedAt": 1793041736179
+    },
+    {
+      "id": "T-106",
+      "number": 106,
+      "token_number": 106,
+      "prefix": "T",
+      "token_prefix": "T",
+      "category": "TATKAAL",
+      "priority": "HIGH",
+      "arn": "ARN-264769224792",
+      "applicantName": "Rohan Varma",
+      "applicant_name": "Rohan Varma",
+      "applicantPhone": "+91 99887 76655",
+      "applicant_phone": "+91 99887 76655",
+      "applicantEmail": "applicant@passportindia.gov.in",
+      "applicant_email": "applicant@passportindia.gov.in",
+      "serviceType": "Fresh Passport (36 Pages)",
+      "service_type": "Fresh Passport (36 Pages)",
+      "appointmentTime": "12:38:56 am",
+      "appointment_time": "12:38:56 am",
+      "createdAt": 1793041736099,
+      "created_at": 1793041736099,
+      "createdTimeStr": "12:38:56 am",
+      "calledAt": 1793041736153,
+      "called_at": 1793041736099,
+      "currentStage": "C",
+      "current_stage": "C",
+      "status": "COMPLETED",
+      "counterId": "C-01",
+      "counter_id": "C-01",
+      "assignedCounterName": "Counter C-01",
+      "assignedOfficer": "Harish Chandra (DPO)",
+      "assignedTime": "12:38:56 am",
+      "documents": {
+        "aadhaar": {
+          "verified": true,
+          "name": "Aadhaar Card"
+        },
+        "addressProof": {
+          "verified": true,
+          "name": "Address Proof"
+        },
+        "dobProof": {
+          "verified": true,
+          "name": "DOB Proof"
+        },
+        "annexureF": {
+          "verified": false,
+          "name": "Annexure F"
+        }
+      },
+      "biometrics": {
+        "photoCaptured": true,
+        "fingerprintQuality": 98,
+        "signatureCaptured": true
+      },
+      "voNotes": "All physical originals inspected and verified authentic. No adverse matches.",
+      "policeVerificationType": "POST",
+      "police_verification_type": "POST",
+      "fileNumber": "DEL75375792/26",
+      "file_number": "DEL75375792/26",
+      "grantStatus": "GRANTED",
+      "grant_status": "GRANTED",
+      "stageHistory": [
+        {
+          "stage": "KIOSK",
+          "counterId": "KIOSK-01",
+          "time": 1793041736099,
+          "action": "TOKEN_ISSUED",
+          "details": "Assigned directly to Counter A-01 (12:38:56 am)"
+        },
+        {
+          "stage": "A",
+          "counterId": "A-01",
+          "time": 1793041736137,
+          "action": "PLACED_ON_HOLD",
+          "details": "Missing original 10th certificate"
+        },
+        {
+          "stage": "A",
+          "counterId": "A-01",
+          "time": 1793041736143,
+          "action": "RESUMED_FROM_HOLD",
+          "details": "Resumed by Officer"
+        },
+        {
+          "stage": "A",
+          "counterId": "A-01",
+          "completedAt": 1793041736148,
+          "action": "STAGE_A_COMPLETED",
+          "details": "Forwarded to Counter B-01 (Rajeshwar Singh (APO))"
+        },
+        {
+          "stage": "B",
+          "counterId": "B-01",
+          "completedAt": 1793041736153,
+          "action": "STAGE_B_COMPLETED",
+          "details": "Scrutiny passed. Forwarded to Counter C-01 (Harish Chandra (DPO))"
+        },
+        {
+          "stage": "C",
+          "counterId": "C-01",
+          "completedAt": 1793041736158,
+          "action": "PASSPORT_GRANTED",
+          "details": "File Number DEL75375792/26 issued"
+        }
+      ],
+      "holdReason": "Missing original 10th certificate",
+      "holdAt": 1793041736137,
+      "holdTimeStr": "12:38:56 am",
+      "resumedAt": 1793041736143,
+      "completedAt": 1793041736158,
+      "completed_at": 1793041736158,
+      "grantRemarks": "Statutory passport grant authorized under Passports Act 1967"
+    },
+    {
+      "id": "N-304",
+      "number": 304,
+      "token_number": 304,
+      "prefix": "N",
+      "token_prefix": "N",
+      "category": "NORMAL",
+      "priority": "NORMAL",
+      "arn": "ARN-264023352173",
+      "applicantName": "Anita Sharma",
+      "applicant_name": "Anita Sharma",
+      "applicantPhone": "+91 98765 43210",
+      "applicant_phone": "+91 98765 43210",
+      "applicantEmail": "applicant@passportindia.gov.in",
+      "applicant_email": "applicant@passportindia.gov.in",
+      "serviceType": "Fresh Passport (36 Pages Ordinary)",
+      "service_type": "Fresh Passport (36 Pages Ordinary)",
+      "appointmentTime": "12:19:50 am",
+      "appointment_time": "12:19:50 am",
+      "createdAt": 1793040590801,
+      "created_at": 1793040590801,
+      "createdTimeStr": "12:19:50 am",
+      "calledAt": 1793072999803,
+      "called_at": 1793040590801,
+      "currentStage": "B",
+      "current_stage": "B",
+      "status": "WAITING",
+      "counterId": "B-01",
+      "counter_id": "B-01",
+      "assignedCounterName": "Counter B-01",
+      "assignedOfficer": "Rajeshwar Singh (APO)",
+      "assignedTime": "12:19:50 am",
+      "documents": {
+        "aadhaar": {
+          "verified": false,
+          "name": "Aadhaar Card"
+        },
+        "addressProof": {
+          "verified": false,
+          "name": "Address Proof"
+        },
+        "dobProof": {
+          "verified": false,
+          "name": "Date of Birth Proof"
+        },
+        "annexureF": null
+      },
+      "biometrics": {
+        "photoCaptured": true,
+        "fingerprintQuality": 98,
+        "signatureCaptured": true
+      },
+      "voNotes": "",
+      "policeVerificationType": "PRE",
+      "police_verification_type": "PRE",
+      "fileNumber": null,
+      "file_number": null,
+      "grantStatus": "PENDING",
+      "grant_status": "PENDING",
+      "stageHistory": [
+        {
+          "stage": "KIOSK",
+          "counterId": "KIOSK-01",
+          "time": 1793040590801,
+          "action": "TOKEN_ISSUED",
+          "details": "Assigned directly to Counter A-01 (12:19:50 am)"
+        },
+        {
+          "stage": "A",
+          "counterId": "A-03",
+          "completedAt": 1793073001602,
+          "action": "STAGE_A_COMPLETED",
+          "details": "Forwarded to Counter B-01 (Rajeshwar Singh (APO))"
+        }
+      ]
+    },
+    {
+      "id": "N-303",
+      "number": 303,
+      "token_number": 303,
+      "prefix": "N",
+      "token_prefix": "N",
+      "category": "NORMAL",
+      "priority": "NORMAL",
+      "arn": "ARN-261154107188",
+      "applicantName": "Deepak Choudhary",
+      "applicant_name": "Deepak Choudhary",
+      "applicantPhone": "+91 91234 56789",
+      "applicant_phone": "+91 91234 56789",
+      "applicantEmail": "applicant@passportindia.gov.in",
+      "applicant_email": "applicant@passportindia.gov.in",
+      "serviceType": "Re-issue / Expired Passport",
+      "service_type": "Re-issue / Expired Passport",
+      "appointmentTime": "12:10:17 am",
+      "appointment_time": "12:10:17 am",
+      "createdAt": 1793040017817,
+      "created_at": 1793040017817,
+      "createdTimeStr": "12:10:17 am",
+      "calledAt": 1793040017817,
+      "called_at": 1793040017817,
+      "currentStage": "B",
+      "current_stage": "B",
+      "status": "WAITING",
+      "counterId": "A-01",
+      "counter_id": "A-01",
+      "assignedCounterName": "Counter A-01",
+      "assignedOfficer": "Vikram Malhotra",
+      "assignedTime": "12:10:17 am",
+      "documents": {
+        "aadhaar": {
+          "verified": false,
+          "name": "Aadhaar Card"
+        },
+        "addressProof": {
+          "verified": false,
+          "name": "Address Proof"
+        },
+        "dobProof": {
+          "verified": false,
+          "name": "Date of Birth Proof"
+        },
+        "annexureF": null
+      },
+      "biometrics": {
+        "photoCaptured": false,
+        "fingerprintQuality": 0,
+        "signatureCaptured": false
+      },
+      "voNotes": "",
+      "policeVerificationType": "PRE",
+      "police_verification_type": "PRE",
+      "fileNumber": null,
+      "file_number": null,
+      "grantStatus": "PENDING",
+      "grant_status": "PENDING",
+      "stageHistory": [
+        {
+          "stage": "KIOSK",
+          "counterId": "KIOSK-01",
+          "time": 1793040017817,
+          "action": "TOKEN_ISSUED",
+          "details": "Assigned directly to Counter A-01 (12:10:17 am)"
+        },
+        {
+          "stage": "A",
+          "counterId": "A-01",
+          "time": 1793040017821,
+          "action": "ESCALATED_TO_SUPERINTENDENT",
+          "details": "Suspected Impersonation / Document Tampering"
+        },
+        {
+          "stage": "B",
+          "counterId": "SUPERINTENDENT",
+          "time": 1793040017825,
+          "action": "ESCALATION_RESOLVED",
+          "details": "Identity confirmed via UIDAI biometric authentication. Authorized to proceed with VO scrutiny."
+        }
+      ],
+      "escalationReason": "Suspected Impersonation / Document Tampering",
+      "escalatedBy": "Counter A-03",
+      "escalatedAt": 1793040017821,
+      "escalatedTimeStr": "12:10:17 am",
+      "escalationResolution": "Identity confirmed via UIDAI biometric authentication. Authorized to proceed with VO scrutiny.",
+      "resolvedAt": 1793040017825
+    },
+    {
+      "id": "T-105",
+      "number": 105,
+      "token_number": 105,
+      "prefix": "T",
+      "token_prefix": "T",
+      "category": "TATKAAL",
+      "priority": "HIGH",
+      "arn": "ARN-266925760508",
+      "applicantName": "Rohan Varma",
+      "applicant_name": "Rohan Varma",
+      "applicantPhone": "+91 99887 76655",
+      "applicant_phone": "+91 99887 76655",
+      "applicantEmail": "applicant@passportindia.gov.in",
+      "applicant_email": "applicant@passportindia.gov.in",
+      "serviceType": "Fresh Passport (36 Pages)",
+      "service_type": "Fresh Passport (36 Pages)",
+      "appointmentTime": "12:10:17 am",
+      "appointment_time": "12:10:17 am",
+      "createdAt": 1793040017779,
+      "created_at": 1793040017779,
+      "createdTimeStr": "12:10:17 am",
+      "calledAt": 1793040017806,
+      "called_at": 1793040017779,
+      "currentStage": "C",
+      "current_stage": "C",
+      "status": "COMPLETED",
+      "counterId": "C-02",
+      "counter_id": "C-02",
+      "assignedCounterName": "Counter C-02",
+      "assignedOfficer": "Kavita Nair (RPO)",
+      "assignedTime": "12:10:17 am",
+      "documents": {
+        "aadhaar": {
+          "verified": true,
+          "name": "Aadhaar Card"
+        },
+        "addressProof": {
+          "verified": true,
+          "name": "Address Proof"
+        },
+        "dobProof": {
+          "verified": true,
+          "name": "DOB Proof"
+        },
+        "annexureF": {
+          "verified": false,
+          "name": "Annexure F"
+        }
+      },
+      "biometrics": {
+        "photoCaptured": true,
+        "fingerprintQuality": 98,
+        "signatureCaptured": true
+      },
+      "voNotes": "All physical originals inspected and verified authentic. No adverse matches.",
+      "policeVerificationType": "POST",
+      "police_verification_type": "POST",
+      "fileNumber": "DEL47800918/26",
+      "file_number": "DEL47800918/26",
+      "grantStatus": "GRANTED",
+      "grant_status": "GRANTED",
+      "stageHistory": [
+        {
+          "stage": "KIOSK",
+          "counterId": "KIOSK-01",
+          "time": 1793040017779,
+          "action": "TOKEN_ISSUED",
+          "details": "Assigned directly to Counter A-03 (12:10:17 am)"
+        },
+        {
+          "stage": "A",
+          "counterId": "A-03",
+          "time": 1793040017789,
+          "action": "PLACED_ON_HOLD",
+          "details": "Missing original 10th certificate"
+        },
+        {
+          "stage": "A",
+          "counterId": "A-01",
+          "time": 1793040017795,
+          "action": "RESUMED_FROM_HOLD",
+          "details": "Resumed by Officer"
+        },
+        {
+          "stage": "A",
+          "counterId": "A-01",
+          "completedAt": 1793040017801,
+          "action": "STAGE_A_COMPLETED",
+          "details": "Forwarded to Counter B-02 (Sunita Deshmukh (APO))"
+        },
+        {
+          "stage": "B",
+          "counterId": "B-02",
+          "completedAt": 1793040017806,
+          "action": "STAGE_B_COMPLETED",
+          "details": "Scrutiny passed. Forwarded to Counter C-02 (Kavita Nair (RPO))"
+        },
+        {
+          "stage": "C",
+          "counterId": "C-02",
+          "completedAt": 1793040017810,
+          "action": "PASSPORT_GRANTED",
+          "details": "File Number DEL47800918/26 issued"
+        }
+      ],
+      "holdReason": "Missing original 10th certificate",
+      "holdAt": 1793040017789,
+      "holdTimeStr": "12:10:17 am",
+      "resumedAt": 1793040017795,
+      "completedAt": 1793040017810,
+      "completed_at": 1793040017810,
+      "grantRemarks": "Statutory passport grant authorized under Passports Act 1967"
+    },
+    {
+      "id": "T-104",
+      "number": 104,
+      "token_number": 104,
+      "prefix": "T",
+      "token_prefix": "T",
+      "category": "TATKAAL",
+      "priority": "HIGH",
+      "arn": "ARN-261906549262",
+      "applicantName": "Chatla Nithin",
+      "applicant_name": "Chatla Nithin",
+      "applicantPhone": "+91 981066565",
+      "applicant_phone": "+91 981066565",
+      "applicantEmail": "applicant@passportindia.gov.in",
+      "applicant_email": "applicant@passportindia.gov.in",
+      "serviceType": "Fresh Passport (60 Pages Jumbo Booklet)",
+      "service_type": "Fresh Passport (60 Pages Jumbo Booklet)",
+      "appointmentTime": "12:03:46 am",
+      "appointment_time": "12:03:46 am",
+      "createdAt": 1793039626436,
+      "created_at": 1793039626436,
+      "createdTimeStr": "12:03:46 am",
+      "calledAt": 1793072983767,
+      "called_at": 1793039626436,
+      "currentStage": "B",
+      "current_stage": "B",
+      "status": "WAITING",
+      "counterId": "B-01",
+      "counter_id": "B-01",
+      "assignedCounterName": "Counter B-01",
+      "assignedOfficer": "Rajeshwar Singh (APO)",
+      "assignedTime": "12:03:46 am",
+      "documents": {
+        "aadhaar": {
+          "verified": false,
+          "name": "Aadhaar Card"
+        },
+        "addressProof": {
+          "verified": false,
+          "name": "Address Proof"
+        },
+        "dobProof": {
+          "verified": false,
+          "name": "Date of Birth Proof"
+        },
+        "annexureF": {
+          "verified": false,
+          "name": "Annexure F"
+        }
+      },
+      "biometrics": {
+        "photoCaptured": true,
+        "fingerprintQuality": 98,
+        "signatureCaptured": true
+      },
+      "voNotes": "",
+      "policeVerificationType": "POST",
+      "police_verification_type": "POST",
+      "fileNumber": null,
+      "file_number": null,
+      "grantStatus": "PENDING",
+      "grant_status": "PENDING",
+      "stageHistory": [
+        {
+          "stage": "KIOSK",
+          "counterId": "KIOSK-01",
+          "time": 1793039626436,
+          "action": "TOKEN_ISSUED",
+          "details": "Assigned directly to Counter A-01 (12:03:46 am)"
+        },
+        {
+          "stage": "A",
+          "counterId": "A-03",
+          "completedAt": 1793072985979,
+          "action": "STAGE_A_COMPLETED",
+          "details": "Forwarded to Counter B-01 (Rajeshwar Singh (APO))"
+        }
+      ]
+    },
+    {
+      "id": "N-302",
+      "number": 302,
+      "token_number": 302,
+      "prefix": "N",
+      "token_prefix": "N",
+      "category": "NORMAL",
+      "priority": "NORMAL",
+      "arn": "ARN-263417103775",
+      "applicantName": "Deepak Choudhary",
+      "applicant_name": "Deepak Choudhary",
+      "applicantPhone": "+91 91234 56789",
+      "applicant_phone": "+91 91234 56789",
+      "applicantEmail": "applicant@passportindia.gov.in",
+      "applicant_email": "applicant@passportindia.gov.in",
+      "serviceType": "Re-issue / Expired Passport",
+      "service_type": "Re-issue / Expired Passport",
+      "appointmentTime": "11:58:53 pm",
+      "appointment_time": "11:58:53 pm",
+      "createdAt": 1793039333792,
+      "created_at": 1793039333792,
+      "createdTimeStr": "11:58:53 pm",
+      "calledAt": 1793039333792,
+      "called_at": 1793039333792,
+      "currentStage": "B",
+      "current_stage": "B",
+      "status": "WAITING",
+      "counterId": "A-01",
+      "counter_id": "A-01",
+      "assignedCounterName": "Counter A-01",
+      "assignedOfficer": "Vikram Malhotra",
+      "assignedTime": "11:58:53 pm",
+      "documents": {
+        "aadhaar": {
+          "verified": false,
+          "name": "Aadhaar Card"
+        },
+        "addressProof": {
+          "verified": false,
+          "name": "Address Proof"
+        },
+        "dobProof": {
+          "verified": false,
+          "name": "Date of Birth Proof"
+        },
+        "annexureF": null
+      },
+      "biometrics": {
+        "photoCaptured": false,
+        "fingerprintQuality": 0,
+        "signatureCaptured": false
+      },
+      "voNotes": "",
+      "policeVerificationType": "PRE",
+      "police_verification_type": "PRE",
+      "fileNumber": null,
+      "file_number": null,
+      "grantStatus": "PENDING",
+      "grant_status": "PENDING",
+      "stageHistory": [
+        {
+          "stage": "KIOSK",
+          "counterId": "KIOSK-01",
+          "time": 1793039333792,
+          "action": "TOKEN_ISSUED",
+          "details": "Assigned directly to Counter A-01 (11:58:53 pm)"
+        },
+        {
+          "stage": "A",
+          "counterId": "A-01",
+          "time": 1793039333795,
+          "action": "ESCALATED_TO_SUPERINTENDENT",
+          "details": "Suspected Impersonation / Document Tampering"
+        },
+        {
+          "stage": "B",
+          "counterId": "SUPERINTENDENT",
+          "time": 1793039333799,
+          "action": "ESCALATION_RESOLVED",
+          "details": "Identity confirmed via UIDAI biometric authentication. Authorized to proceed with VO scrutiny."
+        }
+      ],
+      "escalationReason": "Suspected Impersonation / Document Tampering",
+      "escalatedBy": "Counter A-03",
+      "escalatedAt": 1793039333795,
+      "escalatedTimeStr": "11:58:53 pm",
+      "escalationResolution": "Identity confirmed via UIDAI biometric authentication. Authorized to proceed with VO scrutiny.",
+      "resolvedAt": 1793039333799
+    },
+    {
+      "id": "T-103",
+      "number": 103,
+      "token_number": 103,
+      "prefix": "T",
+      "token_prefix": "T",
+      "category": "TATKAAL",
+      "priority": "HIGH",
+      "arn": "ARN-267775239043",
+      "applicantName": "Rohan Varma",
+      "applicant_name": "Rohan Varma",
+      "applicantPhone": "+91 99887 76655",
+      "applicant_phone": "+91 99887 76655",
+      "applicantEmail": "applicant@passportindia.gov.in",
+      "applicant_email": "applicant@passportindia.gov.in",
+      "serviceType": "Fresh Passport (36 Pages)",
+      "service_type": "Fresh Passport (36 Pages)",
+      "appointmentTime": "11:58:53 pm",
+      "appointment_time": "11:58:53 pm",
+      "createdAt": 1793039333765,
+      "created_at": 1793039333765,
+      "createdTimeStr": "11:58:53 pm",
+      "calledAt": 1793039333783,
+      "called_at": 1793039333765,
+      "currentStage": "C",
+      "current_stage": "C",
+      "status": "COMPLETED",
+      "counterId": "C-02",
+      "counter_id": "C-02",
+      "assignedCounterName": "Counter C-02",
+      "assignedOfficer": "Kavita Nair (RPO)",
+      "assignedTime": "11:58:53 pm",
+      "documents": {
+        "aadhaar": {
+          "verified": true,
+          "name": "Aadhaar Card"
+        },
+        "addressProof": {
+          "verified": true,
+          "name": "Address Proof"
+        },
+        "dobProof": {
+          "verified": true,
+          "name": "DOB Proof"
+        },
+        "annexureF": {
+          "verified": false,
+          "name": "Annexure F"
+        }
+      },
+      "biometrics": {
+        "photoCaptured": true,
+        "fingerprintQuality": 98,
+        "signatureCaptured": true
+      },
+      "voNotes": "All physical originals inspected and verified authentic. No adverse matches.",
+      "policeVerificationType": "POST",
+      "police_verification_type": "POST",
+      "fileNumber": "DEL41170376/26",
+      "file_number": "DEL41170376/26",
+      "grantStatus": "GRANTED",
+      "grant_status": "GRANTED",
+      "stageHistory": [
+        {
+          "stage": "KIOSK",
+          "counterId": "KIOSK-01",
+          "time": 1793039333765,
+          "action": "TOKEN_ISSUED",
+          "details": "Assigned directly to Counter A-01 (11:58:53 pm)"
+        },
+        {
+          "stage": "A",
+          "counterId": "A-01",
+          "time": 1793039333772,
+          "action": "PLACED_ON_HOLD",
+          "details": "Missing original 10th certificate"
+        },
+        {
+          "stage": "A",
+          "counterId": "A-01",
+          "time": 1793039333776,
+          "action": "RESUMED_FROM_HOLD",
+          "details": "Resumed by Officer"
+        },
+        {
+          "stage": "A",
+          "counterId": "A-01",
+          "completedAt": 1793039333780,
+          "action": "STAGE_A_COMPLETED",
+          "details": "Forwarded to Counter B-02 (Sunita Deshmukh (APO))"
+        },
+        {
+          "stage": "B",
+          "counterId": "B-02",
+          "completedAt": 1793039333783,
+          "action": "STAGE_B_COMPLETED",
+          "details": "Scrutiny passed. Forwarded to Counter C-02 (Kavita Nair (RPO))"
+        },
+        {
+          "stage": "C",
+          "counterId": "C-02",
+          "completedAt": 1793039333786,
+          "action": "PASSPORT_GRANTED",
+          "details": "File Number DEL41170376/26 issued"
+        }
+      ],
+      "holdReason": "Missing original 10th certificate",
+      "holdAt": 1793039333772,
+      "holdTimeStr": "11:58:53 pm",
+      "resumedAt": 1793039333776,
+      "completedAt": 1793039333786,
+      "completed_at": 1793039333786,
+      "grantRemarks": "Statutory passport grant authorized under Passports Act 1967"
+    },
+    {
+      "id": "T-102",
+      "number": 102,
+      "token_number": 102,
+      "prefix": "T",
+      "token_prefix": "T",
+      "category": "TATKAAL",
+      "priority": "HIGH",
+      "arn": "ARN-262847324856",
+      "applicantName": "Ananya Sharma",
+      "applicant_name": "Ananya Sharma",
+      "applicantPhone": "+91 989876543210",
+      "applicant_phone": "+91 989876543210",
+      "applicantEmail": "applicant@passportindia.gov.in",
+      "applicant_email": "applicant@passportindia.gov.in",
+      "serviceType": "Fresh Passport (36 Pages Ordinary)",
+      "service_type": "Fresh Passport (36 Pages Ordinary)",
+      "appointmentTime": "11:38:18 pm",
+      "appointment_time": "11:38:18 pm",
+      "createdAt": 1793038098919,
+      "created_at": 1793038098919,
+      "createdTimeStr": "11:38:18 pm",
+      "calledAt": 1793038098919,
+      "called_at": 1793038098919,
+      "currentStage": "A",
+      "current_stage": "A",
+      "status": "CALLED",
+      "counterId": "A-02",
+      "counter_id": "A-02",
+      "assignedCounterName": "Counter A-02",
+      "assignedOfficer": "Neha Sharma",
+      "assignedTime": "11:38:18 pm",
+      "documents": {
+        "aadhaar": {
+          "verified": false,
+          "name": "Aadhaar Card"
+        },
+        "addressProof": {
+          "verified": false,
+          "name": "Address Proof"
+        },
+        "dobProof": {
+          "verified": false,
+          "name": "Date of Birth Proof"
+        },
+        "annexureF": {
+          "verified": false,
+          "name": "Annexure F"
+        }
+      },
+      "biometrics": {
+        "photoCaptured": false,
+        "fingerprintQuality": 0,
+        "signatureCaptured": false
+      },
+      "voNotes": "",
+      "policeVerificationType": "POST",
+      "police_verification_type": "POST",
+      "fileNumber": null,
+      "file_number": null,
+      "grantStatus": "PENDING",
+      "grant_status": "PENDING",
+      "stageHistory": [
+        {
+          "stage": "KIOSK",
+          "counterId": "KIOSK-01",
+          "time": 1793038098919,
+          "action": "TOKEN_ISSUED",
+          "details": "Assigned directly to Counter A-02 (11:38:18 pm)"
+        }
+      ]
+    },
+    {
+      "id": "T-101",
+      "number": 101,
+      "token_number": 101,
+      "prefix": "T",
+      "token_prefix": "T",
+      "category": "TATKAAL",
+      "priority": "HIGH",
+      "arn": "ARN-268870509142",
+      "applicantName": "df",
+      "applicant_name": "df",
+      "applicantPhone": "+91 98",
+      "applicant_phone": "+91 98",
+      "applicantEmail": "applicant@passportindia.gov.in",
+      "applicant_email": "applicant@passportindia.gov.in",
+      "serviceType": "Fresh Passport (36 Pages Ordinary)",
+      "service_type": "Fresh Passport (36 Pages Ordinary)",
+      "appointmentTime": "10:55 pm",
+      "appointment_time": "10:55 pm",
+      "createdAt": 1793035522177,
+      "created_at": 1793035522177,
+      "currentStage": "B",
+      "current_stage": "B",
+      "status": "CALLED",
+      "counterId": "B-02",
+      "counter_id": "B-02",
+      "documents": {
+        "aadhaar": {
+          "verified": true,
+          "name": "Aadhaar Card"
+        },
+        "addressProof": {
+          "verified": true,
+          "name": "Address Proof"
+        },
+        "dobProof": {
+          "verified": true,
+          "name": "Date of Birth Proof"
+        },
+        "annexureF": {
+          "verified": true,
+          "name": "Annexure F"
+        }
+      },
+      "biometrics": {
+        "photoCaptured": true,
+        "fingerprintQuality": 98,
+        "signatureCaptured": true
+      },
+      "voNotes": "",
+      "policeVerificationType": "POST",
+      "police_verification_type": "POST",
+      "fileNumber": null,
+      "file_number": null,
+      "grantStatus": "PENDING",
+      "grant_status": "PENDING",
+      "stageHistory": [
+        {
+          "stage": "KIOSK",
+          "counterId": "KIOSK-01",
+          "time": 1793035522177,
+          "action": "TOKEN_ISSUED"
+        },
+        {
+          "stage": "A",
+          "counterId": "A-01",
+          "completedAt": 1793040759403,
+          "action": "STAGE_A_COMPLETED",
+          "details": "Forwarded to Counter B-02 (Sunita Deshmukh (APO))"
+        }
+      ],
+      "assignedCounterName": "Counter B-02",
+      "assignedOfficer": "Sunita Deshmukh (APO)",
+      "calledAt": 1793040759403
+    },
+    {
+      "id": "N-301",
+      "number": 301,
+      "token_number": 301,
+      "prefix": "N",
+      "token_prefix": "N",
+      "category": "NORMAL",
+      "priority": "NORMAL",
+      "arn": "ARN-265399186831",
+      "applicantName": "Vikrant Sengupta",
+      "applicant_name": "Vikrant Sengupta",
+      "applicantPhone": "+91 98",
+      "applicant_phone": "+91 98",
+      "applicantEmail": "applicant@passportindia.gov.in",
+      "applicant_email": "applicant@passportindia.gov.in",
+      "serviceType": "Fresh Passport (36 Pages Ordinary)",
+      "service_type": "Fresh Passport (36 Pages Ordinary)",
+      "appointmentTime": "10:39 pm",
+      "appointment_time": "10:39 pm",
+      "createdAt": 1793034552816,
+      "created_at": 1793034552816,
+      "currentStage": "C",
+      "current_stage": "C",
+      "status": "COMPLETED",
+      "counterId": "C-02",
+      "counter_id": "C-02",
+      "documents": {
+        "aadhaar": {
+          "verified": false,
+          "name": "Aadhaar Card"
+        },
+        "addressProof": {
+          "verified": false,
+          "name": "Address Proof"
+        },
+        "dobProof": {
+          "verified": false,
+          "name": "Date of Birth Proof"
+        },
+        "annexureF": null
+      },
+      "biometrics": {
+        "photoCaptured": true,
+        "fingerprintQuality": 98,
+        "signatureCaptured": true
+      },
+      "voNotes": "Original physical documents scrutinized and verified against central records. No adverse flags found in immigration database.",
+      "policeVerificationType": "PRE",
+      "police_verification_type": "PRE",
+      "fileNumber": "DEL67318790/26",
+      "file_number": "DEL67318790/26",
+      "grantStatus": "GRANTED",
+      "grant_status": "GRANTED",
+      "stageHistory": [
+        {
+          "stage": "KIOSK",
+          "counterId": "KIOSK-01",
+          "time": 1793034552816,
+          "action": "TOKEN_ISSUED"
+        },
+        {
+          "stage": "B",
+          "counterId": "A-01",
+          "completedAt": 1793039086517,
+          "action": "STAGE_B_COMPLETED",
+          "details": "Scrutiny passed. Forwarded to Counter C-01 (Harish Chandra (DPO))"
+        },
+        {
+          "stage": "B",
+          "counterId": "B-01",
+          "completedAt": 1793040781670,
+          "action": "STAGE_B_COMPLETED",
+          "details": "Scrutiny passed. Forwarded to Counter C-02 (Kavita Nair (RPO))"
+        },
+        {
+          "stage": "C",
+          "counterId": "C-01",
+          "completedAt": 1793040812269,
+          "action": "PASSPORT_GRANTED",
+          "details": "File Number DEL67318790/26 issued"
+        }
+      ],
+      "calledAt": 1793040781670,
+      "called_at": 1793035575030,
+      "assignedCounterName": "Counter C-02",
+      "assignedOfficer": "Kavita Nair (RPO)",
+      "completedAt": 1793040812269,
+      "completed_at": 1793040812269,
+      "grantRemarks": "Approved for issuance of 36-page Ordinary Passport booklet under Passports Act, 1967."
+    }
+  ],
+  "audit_logs": [
+    {
+      "id": "LOG-1796095418729-241",
+      "timestamp": 1796095418729,
+      "officer_name": "Granting Officer (C-01)",
+      "action": "GRANT_PASSPORT",
+      "details": "Token S-201 (Chatla Nithin) updated: GRANT_PASSPORT"
+    },
+    {
+      "id": "LOG-1796095412453-141",
+      "timestamp": 1796095412453,
+      "officer_name": "Verification Officer (B-01)",
+      "action": "FORWARD_TO_C",
+      "details": "Token S-201 (Chatla Nithin) updated: FORWARD_TO_C"
+    },
+    {
+      "id": "LOG-1796095373950-487",
+      "timestamp": 1796095373950,
+      "officer_name": "Superintendent",
+      "action": "COUNTER_REALLOCATED",
+      "details": "Reassigned Counter A-01 to Stage C"
+    },
+    {
+      "id": "LOG-1796095364677-299",
+      "timestamp": 1796095364677,
+      "officer_name": "Rajeev Menon",
+      "action": "OFFICER_LOGIN",
+      "details": "Officer logged into station terminal as ADMIN"
+    },
+    {
+      "id": "LOG-1793092357552-305",
+      "timestamp": 1793092357552,
+      "officer_name": "Citizen Self-Service Kiosk (Office Device)",
+      "action": "TOKEN_ISSUED",
+      "details": "Generated NORMAL Token N-306 for Chatla Nithin (ARN-26859722655) at 02:42:37 pm -> Assigned to Counter A-03 (CALLED)"
+    },
+    {
+      "id": "LOG-1793090590770-205",
+      "timestamp": 1793090590770,
+      "officer_name": "Counter A-03",
+      "action": "FORWARD_TO_B",
+      "details": "Token S-203 (Chatla Nithin) updated: FORWARD_TO_B"
+    },
+    {
+      "id": "LOG-1793090572902-868",
+      "timestamp": 1793090572902,
+      "officer_name": "Vikram Malhotra",
+      "action": "OFFICER_LOGIN",
+      "details": "Officer logged into station terminal as OFFICER_A"
+    },
+    {
+      "id": "LOG-1793090521728-22",
+      "timestamp": 1793090521728,
+      "officer_name": "Citizen Self-Service Kiosk (Office Device)",
+      "action": "TOKEN_ISSUED",
+      "details": "Generated SENIOR_CITIZEN Token S-203 for Chatla Nithin (ARN-267966861967) at 02:12:01 pm -> Assigned to Counter A-03 (CALLED)"
+    },
+    {
+      "id": "LOG-1793073008486-4",
+      "timestamp": 1793073008486,
+      "officer_name": "Counter A-03",
+      "action": "FORWARD_TO_B",
+      "details": "Token S-202 (Chatla Nithin) updated: FORWARD_TO_B"
+    },
+    {
+      "id": "LOG-1793073001603-513",
+      "timestamp": 1793073001603,
+      "officer_name": "Counter A-03",
+      "action": "FORWARD_TO_B",
+      "details": "Token N-304 (Anita Sharma) updated: FORWARD_TO_B"
+    },
+    {
+      "id": "LOG-1793072999803-860",
+      "timestamp": 1793072999803,
+      "officer_name": "Deepak Verma",
+      "action": "TOKEN_SELECTED",
+      "details": "Directly selected Token N-304 to Counter A-03"
+    },
+    {
+      "id": "LOG-1793072995290-262",
+      "timestamp": 1793072995290,
+      "officer_name": "Deepak Verma",
+      "action": "TOKEN_CALLED",
+      "details": "Called Token S-202 to Counter A-03"
+    },
+    {
+      "id": "LOG-1793072985980-730",
+      "timestamp": 1793072985980,
+      "officer_name": "Counter A-03",
+      "action": "FORWARD_TO_B",
+      "details": "Token T-104 (Chatla Nithin) updated: FORWARD_TO_B"
+    },
+    {
+      "id": "LOG-1793072983767-662",
+      "timestamp": 1793072983767,
+      "officer_name": "Deepak Verma",
+      "action": "TOKEN_SELECTED",
+      "details": "Directly selected Token T-104 to Counter A-03"
+    },
+    {
+      "id": "LOG-1793072982162-520",
+      "timestamp": 1793072982162,
+      "officer_name": "Deepak Verma",
+      "action": "TOKEN_CALLED",
+      "details": "Called Token S-202 to Counter A-03"
+    },
+    {
+      "id": "LOG-1793072979225-190",
+      "timestamp": 1793072979225,
+      "officer_name": "Deepak Verma",
+      "action": "TOKEN_CALLED",
+      "details": "Called Token S-202 to Counter A-03"
+    },
+    {
+      "id": "LOG-1793072971089-80",
+      "timestamp": 1793072971089,
+      "officer_name": "Deepak Verma",
+      "action": "TOKEN_SELECTED",
+      "details": "Directly selected Token S-202 to Counter A-03"
+    },
+    {
+      "id": "LOG-1793072969756-419",
+      "timestamp": 1793072969756,
+      "officer_name": "Deepak Verma",
+      "action": "TOKEN_SELECTED",
+      "details": "Directly selected Token T-104 to Counter A-03"
+    },
+    {
+      "id": "LOG-1793072963034-838",
+      "timestamp": 1793072963034,
+      "officer_name": "Counter A-03",
+      "action": "FORWARD_TO_B",
+      "details": "Token S-201 (Chatla Nithin) updated: FORWARD_TO_B"
+    },
+    {
+      "id": "LOG-1793072934790-799",
+      "timestamp": 1793072934790,
+      "officer_name": "Vikram Malhotra",
+      "action": "OFFICER_LOGIN",
+      "details": "Officer logged into station terminal as OFFICER_A"
+    },
+    {
+      "id": "LOG-1793072923413-934",
+      "timestamp": 1793072923413,
+      "officer_name": "Citizen Self-Service Kiosk (Office Device)",
+      "action": "TOKEN_ISSUED",
+      "details": "Generated SENIOR_CITIZEN Token S-202 for Chatla Nithin (ARN-266373569317) at 09:18:43 am -> Assigned to Counter A-02 (WAITING)"
+    },
+    {
+      "id": "LOG-1793072910900-649",
+      "timestamp": 1793072910901,
+      "officer_name": "Citizen Self-Service Kiosk (Office Device)",
+      "action": "TOKEN_ISSUED",
+      "details": "Generated SENIOR_CITIZEN Token S-201 for Chatla Nithin (ARN-262410734764) at 09:18:30 am -> Assigned to Counter A-03 (CALLED)"
+    },
+    {
+      "id": "LOG-1793042194000-304",
+      "timestamp": 1793042194000,
+      "officer_name": "Citizen Self-Service Kiosk (Office Device)",
+      "action": "TOKEN_ISSUED",
+      "details": "Generated TATKAAL Token T-107 for Pooja Hegde (ARN-267404627554) at 12:46:33 am -> Assigned to Counter A-01 (CALLED)"
+    },
+    {
+      "id": "LOG-1793041736179-345",
+      "timestamp": 1793041736179,
+      "officer_name": "Officer",
+      "action": "RESOLVE_ESCALATION",
+      "details": "Token N-305 (Deepak Choudhary) updated: RESOLVE_ESCALATION"
+    },
+    {
+      "id": "LOG-1793041736174-324",
+      "timestamp": 1793041736174,
+      "officer_name": "Counter A-03",
+      "action": "ESCALATE",
+      "details": "Token N-305 (Deepak Choudhary) updated: ESCALATE"
+    },
+    {
+      "id": "LOG-1793041736169-735",
+      "timestamp": 1793041736169,
+      "officer_name": "Token Kiosk",
+      "action": "TOKEN_ISSUED",
+      "details": "Generated NORMAL Token N-305 for Deepak Choudhary (ARN-261672554085) at 12:38:56 am -> Assigned to Counter A-01 (CALLED)"
+    },
+    {
+      "id": "LOG-1793041736159-490",
+      "timestamp": 1793041736159,
+      "officer_name": "Officer",
+      "action": "GRANT_PASSPORT",
+      "details": "Token T-106 (Rohan Varma) updated: GRANT_PASSPORT"
+    },
+    {
+      "id": "LOG-1793041736153-963",
+      "timestamp": 1793041736153,
+      "officer_name": "Officer",
+      "action": "FORWARD_TO_C",
+      "details": "Token T-106 (Rohan Varma) updated: FORWARD_TO_C"
+    },
+    {
+      "id": "LOG-1793041736148-210",
+      "timestamp": 1793041736148,
+      "officer_name": "Officer",
+      "action": "FORWARD_TO_B",
+      "details": "Token T-106 (Rohan Varma) updated: FORWARD_TO_B"
+    },
+    {
+      "id": "LOG-1793041736143-73",
+      "timestamp": 1793041736143,
+      "officer_name": "Officer",
+      "action": "RESUME",
+      "details": "Token T-106 (Rohan Varma) updated: RESUME"
+    },
+    {
+      "id": "LOG-1793041736137-666",
+      "timestamp": 1793041736138,
+      "officer_name": "Officer",
+      "action": "HOLD",
+      "details": "Token T-106 (Rohan Varma) updated: HOLD"
+    },
+    {
+      "id": "LOG-1793041736123-810",
+      "timestamp": 1793041736123,
+      "officer_name": "Token Kiosk",
+      "action": "TOKEN_ISSUED",
+      "details": "Generated TATKAAL Token T-106 for Rohan Varma (ARN-264769224792) at 12:38:56 am -> Assigned to Counter A-01 (CALLED)"
+    },
+    {
+      "id": "LOG-1793040812270-376",
+      "timestamp": 1793040812270,
+      "officer_name": "Granting Officer (C-01)",
+      "action": "GRANT_PASSPORT",
+      "details": "Token N-301 (Vikrant Sengupta) updated: GRANT_PASSPORT"
+    },
+    {
+      "id": "LOG-1793040790967-377",
+      "timestamp": 1793040790967,
+      "officer_name": "Harish Chandra",
+      "action": "OFFICER_LOGIN",
+      "details": "Officer logged into station terminal as OFFICER_C"
+    },
+    {
+      "id": "LOG-1793040781671-295",
+      "timestamp": 1793040781671,
+      "officer_name": "Verification Officer (B-01)",
+      "action": "FORWARD_TO_C",
+      "details": "Token N-301 (Vikrant Sengupta) updated: FORWARD_TO_C"
+    },
+    {
+      "id": "LOG-1793040768165-212",
+      "timestamp": 1793040768165,
+      "officer_name": "Rajeshwar Singh",
+      "action": "OFFICER_LOGIN",
+      "details": "Officer logged into station terminal as OFFICER_B"
+    },
+    {
+      "id": "LOG-1793040759404-892",
+      "timestamp": 1793040759404,
+      "officer_name": "Counter A-01",
+      "action": "FORWARD_TO_B",
+      "details": "Token T-101 (df) updated: FORWARD_TO_B"
+    },
+    {
+      "id": "LOG-1793040728464-510",
+      "timestamp": 1793040728464,
+      "officer_name": "Vikram Malhotra",
+      "action": "TOKEN_SELECTED",
+      "details": "Directly selected Token T-101 to Counter A-01"
+    },
+    {
+      "id": "LOG-1793040718652-257",
+      "timestamp": 1793040718652,
+      "officer_name": "Vikram Malhotra",
+      "action": "OFFICER_LOGIN",
+      "details": "Officer logged into station terminal as OFFICER_A"
+    },
+    {
+      "id": "LOG-1793040590802-320",
+      "timestamp": 1793040590802,
+      "officer_name": "Citizen Self-Service Kiosk (Office Device)",
+      "action": "TOKEN_ISSUED",
+      "details": "Generated NORMAL Token N-304 for Anita Sharma (ARN-264023352173) at 12:19:50 am -> Assigned to Counter A-01 (CALLED)"
+    },
+    {
+      "id": "LOG-1793040017825-167",
+      "timestamp": 1793040017825,
+      "officer_name": "Officer",
+      "action": "RESOLVE_ESCALATION",
+      "details": "Token N-303 (Deepak Choudhary) updated: RESOLVE_ESCALATION"
+    },
+    {
+      "id": "LOG-1793040017821-997",
+      "timestamp": 1793040017821,
+      "officer_name": "Counter A-03",
+      "action": "ESCALATE",
+      "details": "Token N-303 (Deepak Choudhary) updated: ESCALATE"
+    },
+    {
+      "id": "LOG-1793040017818-669",
+      "timestamp": 1793040017818,
+      "officer_name": "Token Kiosk",
+      "action": "TOKEN_ISSUED",
+      "details": "Generated NORMAL Token N-303 for Deepak Choudhary (ARN-261154107188) at 12:10:17 am -> Assigned to Counter A-01 (CALLED)"
+    },
+    {
+      "id": "LOG-1793040017811-126",
+      "timestamp": 1793040017811,
+      "officer_name": "Officer",
+      "action": "GRANT_PASSPORT",
+      "details": "Token T-105 (Rohan Varma) updated: GRANT_PASSPORT"
+    },
+    {
+      "id": "LOG-1793040017806-528",
+      "timestamp": 1793040017806,
+      "officer_name": "Officer",
+      "action": "FORWARD_TO_C",
+      "details": "Token T-105 (Rohan Varma) updated: FORWARD_TO_C"
+    },
+    {
+      "id": "LOG-1793040017801-931",
+      "timestamp": 1793040017801,
+      "officer_name": "Officer",
+      "action": "FORWARD_TO_B",
+      "details": "Token T-105 (Rohan Varma) updated: FORWARD_TO_B"
+    },
+    {
+      "id": "LOG-1793040017796-662",
+      "timestamp": 1793040017796,
+      "officer_name": "Officer",
+      "action": "RESUME",
+      "details": "Token T-105 (Rohan Varma) updated: RESUME"
+    },
+    {
+      "id": "LOG-1793040017790-328",
+      "timestamp": 1793040017790,
+      "officer_name": "Officer",
+      "action": "HOLD",
+      "details": "Token T-105 (Rohan Varma) updated: HOLD"
+    },
+    {
+      "id": "LOG-1793040017780-222",
+      "timestamp": 1793040017780,
+      "officer_name": "Token Kiosk",
+      "action": "TOKEN_ISSUED",
+      "details": "Generated TATKAAL Token T-105 for Rohan Varma (ARN-266925760508) at 12:10:17 am -> Assigned to Counter A-03 (CALLED)"
+    },
+    {
+      "id": "LOG-1793039626436-877",
+      "timestamp": 1793039626436,
+      "officer_name": "Reception Officer Sunil Narang (KIOSK-01)",
+      "action": "TOKEN_ISSUED",
+      "details": "Generated TATKAAL Token T-104 for Chatla Nithin (ARN-261906549262) at 12:03:46 am -> Assigned to Counter A-01 (CALLED)"
+    }
+  ]
+}

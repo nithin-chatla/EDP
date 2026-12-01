@@ -1,0 +1,277 @@
+/* ==========================================================================
+   Passport Seva Kendra (PSK) - Citizen Mobile Live Queue Tracker Styles
+   ========================================================================== */
+
+.citizen-wrapper {
+  max-width: 600px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Digital Pass Header */
+.citizen-pass-card {
+  background: linear-gradient(135deg, #0e223d 0%, #08172c 100%);
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius-xl);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6), var(--shadow-gold);
+  overflow: hidden;
+  position: relative;
+}
+
+.pass-top-strip {
+  background: linear-gradient(90deg, #ff671f, #ffffff, #046a38);
+  height: 4px;
+}
+
+.pass-header {
+  padding: 20px 24px;
+  background: rgba(4, 15, 27, 0.4);
+  border-bottom: 1px dashed var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.pass-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.pass-emblem {
+  width: 38px;
+  height: 38px;
+}
+
+.pass-title-group h3 {
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.pass-title-group p {
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+}
+
+.pass-body {
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  text-align: center;
+}
+
+.pass-token-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.pass-token-large {
+  font-family: var(--font-heading);
+  font-size: 4.5rem;
+  font-weight: 900;
+  color: #ffffff;
+  letter-spacing: 2px;
+  line-height: 1;
+  text-shadow: 0 0 25px rgba(212, 175, 55, 0.4);
+}
+
+.pass-arn-tag {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--gold-light);
+  background: rgba(212, 175, 55, 0.12);
+  padding: 4px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(212, 175, 55, 0.25);
+}
+
+/* Calling Banner */
+.calling-banner-alert {
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.2), rgba(255, 103, 31, 0.2));
+  border: 2px solid var(--gold-primary);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+  animation: pulseCall 1.8s infinite;
+}
+
+@keyframes pulseCall {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 10px rgba(212, 175, 55, 0.3); }
+  50% { transform: scale(1.02); box-shadow: 0 0 25px rgba(212, 175, 55, 0.6); }
+}
+
+.calling-banner-icon {
+  font-size: 2rem;
+  color: var(--gold-primary);
+}
+
+.calling-banner-text h4 {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.calling-banner-text p {
+  font-size: 0.8rem;
+  color: var(--gold-light);
+}
+
+/* Citizen Queue Metric Cards */
+.citizen-stats-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.citizen-stat-box {
+  background: rgba(10, 24, 41, 0.7);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.citizen-stat-val {
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--text-gold);
+}
+
+.citizen-stat-lbl {
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+}
+
+/* Timeline Flow */
+.psk-journey-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  text-align: left;
+  background: rgba(6, 17, 30, 0.5);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  border: 1px solid var(--border-subtle);
+}
+
+.timeline-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  position: relative;
+}
+
+.timeline-step:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 28px;
+  left: 13px;
+  width: 2px;
+  height: calc(100% + 2px);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.timeline-step.completed:not(:last-child)::after {
+  background: #10b981;
+}
+
+.step-node {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+  z-index: 1;
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+
+.timeline-step.active .step-node {
+  background: var(--gold-primary);
+  border-color: #ffffff;
+  color: #071322;
+  box-shadow: 0 0 14px rgba(212, 175, 55, 0.6);
+}
+
+.timeline-step.completed .step-node {
+  background: #10b981;
+  border-color: #ffffff;
+  color: #ffffff;
+}
+
+.step-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.step-title {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--text-white);
+}
+
+.step-status {
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+}
+
+/* SMS Notification Toast Simulation */
+.sms-simulation-box {
+  background: #0f172a;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+}
+
+.sms-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: #2563eb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: 1.1rem;
+}
+
+.sms-text {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.sms-sender {
+  font-size: 0.7rem;
+  color: #94a3b8;
+  font-weight: 600;
+}
+
+.sms-content {
+  font-size: 0.82rem;
+  color: #f1f5f9;
+}

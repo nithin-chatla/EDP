@@ -1,0 +1,317 @@
+/* ==========================================================================
+   Passport Seva Kendra (PSK) - Track Application Feature Styles
+   Theme: White, Dark Blue (#002B49), and Yellow (#FFC72C)
+   ========================================================================== */
+
+.track-container {
+  max-width: 980px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Search Card */
+.track-search-card {
+  background: #FFFFFF;
+  border: 1px solid var(--border-color);
+  border-top: 4px solid var(--psk-navy);
+  border-radius: var(--radius-md);
+  padding: 28px 32px;
+  box-shadow: var(--shadow-card);
+  text-align: center;
+}
+
+.track-search-title {
+  font-family: var(--font-heading);
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--psk-navy);
+  margin-bottom: 6px;
+  letter-spacing: -0.2px;
+}
+
+.track-search-subtitle {
+  font-size: 0.88rem;
+  color: var(--text-body);
+  max-width: 640px;
+  margin: 0 auto 20px;
+  line-height: 1.5;
+}
+
+.track-input-group {
+  display: flex;
+  gap: 10px;
+  max-width: 580px;
+  margin: 0 auto;
+}
+
+.track-search-input {
+  flex: 1;
+  background: #FFFFFF;
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 12px 18px;
+  font-size: 1.05rem;
+  font-family: var(--font-mono);
+  color: var(--text-dark);
+  font-weight: 700;
+  letter-spacing: 1px;
+  transition: border-color 0.2s;
+}
+
+.track-search-input:focus {
+  outline: none;
+  border-color: var(--psk-navy);
+  box-shadow: 0 0 0 3px rgba(0, 43, 73, 0.12);
+}
+
+/* Active Status Card (Pure White with Dark Navy Header) */
+.track-status-card {
+  background: #FFFFFF;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+
+.track-top-header {
+  padding: 20px 28px;
+  background: var(--psk-navy);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 3px solid var(--psk-yellow);
+}
+
+.track-token-badge-large {
+  font-family: var(--font-heading);
+  font-size: 2.6rem;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  color: var(--psk-yellow);
+  line-height: 1;
+}
+
+.track-arn-label {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: #E2E8F0;
+  margin-top: 4px;
+}
+
+/* Calling Attention Banner (Golden Yellow) */
+.track-calling-alert {
+  background: #FEF3C7;
+  border-top: 2px solid #F59E0B;
+  border-bottom: 2px solid #F59E0B;
+  padding: 18px 28px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  animation: callGlow 2s infinite ease-in-out;
+}
+
+@keyframes callGlow {
+  0%, 100% { background: #FEF3C7; }
+  50% { background: #FDE68A; }
+}
+
+.calling-alert-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #D97706;
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  flex-shrink: 0;
+  box-shadow: 0 0 14px rgba(217, 119, 6, 0.4);
+}
+
+.calling-alert-text h3 {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #78350F;
+  letter-spacing: 0.3px;
+}
+
+.calling-alert-text p {
+  font-size: 0.88rem;
+  color: #92400E;
+  margin-top: 2px;
+}
+
+/* Live Metrics Grid (White / Slate) */
+.track-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  padding: 20px 28px;
+  background: #F8FAFC;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.track-metric-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.track-metric-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  letter-spacing: 0.5px;
+  font-weight: 700;
+}
+
+.track-metric-value {
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--psk-navy);
+}
+
+/* 5-Step Official Stepper */
+.track-timeline-wrap {
+  padding: 32px 28px;
+}
+
+.timeline-header-title {
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--psk-navy);
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.horizontal-stepper {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  position: relative;
+  gap: 12px;
+}
+
+.horizontal-stepper::before {
+  content: '';
+  position: absolute;
+  top: 20px;
+  left: 36px;
+  right: 36px;
+  height: 3px;
+  background: #E2E8F0;
+  z-index: 0;
+}
+
+.stepper-node-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.stepper-circle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 2px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  transition: all 0.2s;
+}
+
+.stepper-node-wrap.completed .stepper-circle {
+  background: #15803D;
+  border-color: #15803D;
+  color: #FFFFFF;
+}
+
+.stepper-node-wrap.active .stepper-circle {
+  background: var(--psk-yellow);
+  border-color: var(--psk-navy);
+  color: var(--psk-navy);
+  box-shadow: 0 0 0 4px rgba(255, 199, 44, 0.35);
+}
+
+.stepper-title {
+  font-weight: 700;
+  font-size: 0.8rem;
+  color: var(--text-dark);
+  margin-top: 10px;
+  line-height: 1.3;
+}
+
+.stepper-desc {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-top: 3px;
+}
+
+/* Dossier Summary Table */
+.track-dossier-details {
+  padding: 0 28px 28px;
+}
+
+.track-details-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  background: #FFFFFF;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.track-details-table td {
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.track-details-table tr:last-child td {
+  border-bottom: none;
+}
+
+.track-details-table td:first-child {
+  color: var(--text-muted);
+  font-weight: 600;
+  width: 35%;
+  background: #F8FAFC;
+}
+
+.track-details-table td:last-child {
+  color: var(--text-dark);
+}
+
+@media (max-width: 900px) {
+  .horizontal-stepper {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .horizontal-stepper::before {
+    display: none;
+  }
+  .stepper-node-wrap {
+    flex-direction: row;
+    text-align: left;
+    gap: 16px;
+  }
+  .track-metrics-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

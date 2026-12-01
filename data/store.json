@@ -1,0 +1,537 @@
+{
+  "version": 1,
+  "pskInfo": {
+    "name": "Passport Seva Kendra - New Delhi Central (PSK-01)",
+    "stationCode": "DEL-01",
+    "city": "New Delhi",
+    "operatingHours": "09:00 AM - 05:30 PM",
+    "date": "2026-10-26"
+  },
+  "counters": [
+    {
+      "id": "A-01",
+      "name": "Counter A-01",
+      "stage": "A",
+      "stageName": "Biometrics & Docs",
+      "officer": "Vikram Malhotra",
+      "status": "BUSY",
+      "currentTokenId": "T-102",
+      "tokenCountToday": 25
+    },
+    {
+      "id": "A-02",
+      "name": "Counter A-02",
+      "stage": "A",
+      "stageName": "Biometrics & Docs",
+      "officer": "Neha Sharma",
+      "status": "AVAILABLE",
+      "currentTokenId": null,
+      "tokenCountToday": 21
+    },
+    {
+      "id": "A-03",
+      "name": "Counter A-03",
+      "stage": "A",
+      "stageName": "Biometrics & Docs",
+      "officer": "Deepak Verma",
+      "status": "AVAILABLE",
+      "currentTokenId": null,
+      "tokenCountToday": 19
+    },
+    {
+      "id": "B-01",
+      "name": "Counter B-01",
+      "stage": "B",
+      "stageName": "Verification Officer (VO)",
+      "officer": "Rajeshwar Singh (APO)",
+      "status": "BUSY",
+      "currentTokenId": "S-201",
+      "tokenCountToday": 18
+    },
+    {
+      "id": "B-02",
+      "name": "Counter B-02",
+      "stage": "B",
+      "stageName": "Verification Officer (VO)",
+      "officer": "Sunita Deshmukh",
+      "status": "AVAILABLE",
+      "currentTokenId": null,
+      "tokenCountToday": 16
+    },
+    {
+      "id": "C-01",
+      "name": "Counter C-01",
+      "stage": "C",
+      "stageName": "Granting Officer (GO)",
+      "officer": "Harish Chandra (DPO)",
+      "status": "BUSY",
+      "currentTokenId": "N-301",
+      "tokenCountToday": 32
+    },
+    {
+      "id": "C-02",
+      "name": "Counter C-02",
+      "stage": "C",
+      "stageName": "Granting Officer (GO)",
+      "officer": "Kavita Nair (RPO)",
+      "status": "AVAILABLE",
+      "currentTokenId": null,
+      "tokenCountToday": 29
+    }
+  ],
+  "tokens": [
+    {
+      "id": "T-101",
+      "number": 101,
+      "prefix": "T",
+      "category": "TATKAAL",
+      "priority": "HIGH",
+      "arn": "ARN-2409823194",
+      "applicantName": "Aarav Krishnan",
+      "applicantPhone": "+91 98765 43210",
+      "applicantEmail": "aarav.k@example.com",
+      "serviceType": "Fresh Passport (36 Pages)",
+      "appointmentTime": "10:00 AM",
+      "createdAt": 1793029518751,
+      "currentStage": "B",
+      "status": "WAITING",
+      "counterId": null,
+      "stageHistory": [
+        {
+          "stage": "KIOSK",
+          "counterId": "KIOSK-01",
+          "time": 1793029518751,
+          "action": "CHECKED_IN"
+        },
+        {
+          "stage": "A",
+          "counterId": "A-01",
+          "time": 1793031018751,
+          "action": "CALLED"
+        },
+        {
+          "stage": "A",
+          "time": 1793032386082,
+          "action": "COMPLETED_AND_FORWARDED_TO_B"
+        }
+      ],
+      "documents": {
+        "aadhaar": {
+          "verified": true,
+          "name": "Aadhaar Card"
+        },
+        "addressProof": {
+          "verified": true,
+          "name": "Address Proof"
+        },
+        "dobProof": {
+          "verified": true,
+          "name": "Date of Birth Proof"
+        },
+        "annexureF": {
+          "verified": true,
+          "name": "Annexure F"
+        }
+      },
+      "biometrics": {
+        "photoCaptured": true,
+        "fingerprintQuality": 96,
+        "signatureCaptured": true
+      },
+      "voNotes": "",
+      "policeVerificationType": "POST",
+      "grantStatus": "PENDING"
+    },
+    {
+      "id": "S-201",
+      "number": 201,
+      "prefix": "S",
+      "category": "SENIOR_CITIZEN",
+      "priority": "HIGH",
+      "arn": "ARN-2409823196",
+      "applicantName": "Gurpreet Kaur",
+      "applicantPhone": "+91 98111 22334",
+      "applicantEmail": "gurpreet.kaur@example.com",
+      "serviceType": "Re-issue / Expired Passport",
+      "appointmentTime": "10:15 AM",
+      "createdAt": 1793028918751,
+      "currentStage": "B",
+      "status": "IN_SERVICE",
+      "counterId": "B-01",
+      "stageHistory": [
+        {
+          "stage": "KIOSK",
+          "counterId": "KIOSK-02",
+          "time": 1793028918751,
+          "action": "CHECKED_IN"
+        },
+        {
+          "stage": "A",
+          "counterId": "A-02",
+          "time": 1793029818751,
+          "action": "COMPLETED"
+        },
+        {
+          "stage": "B",
+          "counterId": "B-01",
+          "time": 1793031318751,
+          "action": "CALLED"
+        }
+      ],
+      "documents": {
+        "aadhaar": {
+          "verified": true,
+          "name": "Aadhaar Card"
+        },
+        "addressProof": {
+          "verified": true,
+          "name": "Old Passport Copy"
+        },
+        "dobProof": {
+          "verified": true,
+          "name": "Pension Card"
+        },
+        "annexureF": null
+      },
+      "biometrics": {
+        "photoCaptured": true,
+        "fingerprintQuality": 91,
+        "signatureCaptured": true
+      },
+      "voNotes": "Original documents verified against old passport. Clean record.",
+      "policeVerificationType": "EXEMPT",
+      "grantStatus": "PENDING"
+    },
+    {
+      "id": "N-301",
+      "number": 301,
+      "prefix": "N",
+      "category": "NORMAL",
+      "priority": "NORMAL",
+      "arn": "ARN-2409823195",
+      "applicantName": "Priya Patel",
+      "applicantPhone": "+91 94234 56789",
+      "applicantEmail": "priya.patel@example.com",
+      "serviceType": "Fresh Passport (60 Pages)",
+      "appointmentTime": "09:45 AM",
+      "createdAt": 1793027718751,
+      "currentStage": "C",
+      "status": "IN_SERVICE",
+      "counterId": "C-01",
+      "stageHistory": [
+        {
+          "stage": "KIOSK",
+          "counterId": "KIOSK-01",
+          "time": 1793027718751,
+          "action": "CHECKED_IN"
+        },
+        {
+          "stage": "A",
+          "counterId": "A-01",
+          "time": 1793028918751,
+          "action": "COMPLETED"
+        },
+        {
+          "stage": "B",
+          "counterId": "B-02",
+          "time": 1793030418751,
+          "action": "COMPLETED"
+        },
+        {
+          "stage": "C",
+          "counterId": "C-01",
+          "time": 1793031378751,
+          "action": "CALLED"
+        }
+      ],
+      "documents": {
+        "aadhaar": {
+          "verified": true,
+          "name": "Aadhaar Card"
+        },
+        "addressProof": {
+          "verified": true,
+          "name": "Bank Passbook"
+        },
+        "dobProof": {
+          "verified": true,
+          "name": "10th Marksheet"
+        }
+      },
+      "biometrics": {
+        "photoCaptured": true,
+        "fingerprintQuality": 98,
+        "signatureCaptured": true
+      },
+      "voNotes": "All educational and address proofs found authentic. Recommended for grant with Pre-Police Verification.",
+      "policeVerificationType": "PRE",
+      "grantStatus": "PENDING"
+    },
+    {
+      "id": "T-102",
+      "number": 102,
+      "prefix": "T",
+      "category": "TATKAAL",
+      "priority": "HIGH",
+      "arn": "ARN-2409823198",
+      "applicantName": "Mohammed Farooq",
+      "applicantPhone": "+91 97123 45678",
+      "applicantEmail": "m.farooq@example.com",
+      "serviceType": "Re-issue / Exhaustion of Pages",
+      "appointmentTime": "10:30 AM",
+      "createdAt": 1793030418751,
+      "currentStage": "A",
+      "status": "CALLED",
+      "counterId": "A-01",
+      "stageHistory": [
+        {
+          "stage": "KIOSK",
+          "counterId": "KIOSK-01",
+          "time": 1793030418751,
+          "action": "CHECKED_IN"
+        },
+        {
+          "stage": "A",
+          "counterId": "A-01",
+          "time": 1793032440758,
+          "action": "CALLED"
+        }
+      ],
+      "documents": {
+        "aadhaar": {
+          "verified": false,
+          "name": "Aadhaar Card"
+        },
+        "addressProof": {
+          "verified": false,
+          "name": "Voter ID"
+        },
+        "dobProof": {
+          "verified": false,
+          "name": "PAN Card"
+        }
+      },
+      "biometrics": {
+        "photoCaptured": false,
+        "fingerprintQuality": 0,
+        "signatureCaptured": false
+      },
+      "voNotes": "",
+      "policeVerificationType": "POST",
+      "grantStatus": "PENDING",
+      "calledAt": 1793032440758
+    },
+    {
+      "id": "N-302",
+      "number": 302,
+      "prefix": "N",
+      "category": "NORMAL",
+      "priority": "NORMAL",
+      "arn": "ARN-2409823197",
+      "applicantName": "Ananya Verma",
+      "applicantPhone": "+91 98711 00223",
+      "applicantEmail": "ananya.v@example.com",
+      "serviceType": "Fresh Passport (36 Pages)",
+      "appointmentTime": "10:45 AM",
+      "createdAt": 1793030718751,
+      "currentStage": "A",
+      "status": "WAITING",
+      "counterId": null,
+      "stageHistory": [
+        {
+          "stage": "KIOSK",
+          "counterId": "KIOSK-02",
+          "time": 1793030718751,
+          "action": "CHECKED_IN"
+        }
+      ],
+      "documents": {
+        "aadhaar": {
+          "verified": false,
+          "name": "Aadhaar Card"
+        },
+        "addressProof": {
+          "verified": false,
+          "name": "Rent Agreement"
+        },
+        "dobProof": {
+          "verified": false,
+          "name": "Birth Certificate"
+        }
+      },
+      "biometrics": {
+        "photoCaptured": false,
+        "fingerprintQuality": 0,
+        "signatureCaptured": false
+      },
+      "voNotes": "",
+      "policeVerificationType": "PRE",
+      "grantStatus": "PENDING"
+    },
+    {
+      "id": "N-303",
+      "number": 303,
+      "prefix": "N",
+      "category": "NORMAL",
+      "priority": "NORMAL",
+      "arn": "ARN-2409823199",
+      "applicantName": "Sanjay Singhania",
+      "applicantPhone": "+91 99988 77665",
+      "applicantEmail": "sanjay.s@example.com",
+      "serviceType": "Police Clearance Certificate (PCC)",
+      "appointmentTime": "11:00 AM",
+      "createdAt": 1793031138751,
+      "currentStage": "A",
+      "status": "WAITING",
+      "counterId": null,
+      "stageHistory": [
+        {
+          "stage": "KIOSK",
+          "counterId": "KIOSK-01",
+          "time": 1793031138751,
+          "action": "CHECKED_IN"
+        }
+      ],
+      "documents": {
+        "aadhaar": {
+          "verified": false,
+          "name": "Aadhaar Card"
+        },
+        "addressProof": {
+          "verified": false,
+          "name": "Passport Copy"
+        }
+      },
+      "biometrics": {
+        "photoCaptured": false,
+        "fingerprintQuality": 0,
+        "signatureCaptured": false
+      },
+      "voNotes": "",
+      "policeVerificationType": "PRE",
+      "grantStatus": "PENDING"
+    },
+    {
+      "id": "T-103",
+      "number": 103,
+      "prefix": "T",
+      "category": "TATKAAL",
+      "priority": "HIGH",
+      "arn": "ARN-1329732352",
+      "applicantName": "Vikrant Sengupta",
+      "applicantPhone": "+91 98101 44556",
+      "applicantEmail": "applicant@example.com",
+      "serviceType": "Fresh Passport (36 Pages)",
+      "appointmentTime": "09:58 pm",
+      "createdAt": 1793032083503,
+      "currentStage": "A",
+      "status": "WAITING",
+      "counterId": null,
+      "stageHistory": [
+        {
+          "stage": "KIOSK",
+          "counterId": "KIOSK",
+          "time": 1793032083503,
+          "action": "CHECKED_IN"
+        }
+      ],
+      "documents": {
+        "aadhaar": {
+          "verified": false,
+          "name": "Aadhaar Card"
+        },
+        "addressProof": {
+          "verified": false,
+          "name": "Address Proof"
+        },
+        "dobProof": {
+          "verified": false,
+          "name": "Date of Birth Proof"
+        },
+        "annexureF": {
+          "verified": false,
+          "name": "Annexure F"
+        }
+      },
+      "biometrics": {
+        "photoCaptured": false,
+        "fingerprintQuality": 0,
+        "signatureCaptured": false
+      },
+      "voNotes": "",
+      "policeVerificationType": "PRE",
+      "grantStatus": "PENDING"
+    }
+  ],
+  "announcements": [
+    {
+      "id": "ANN-1",
+      "text": "Welcome to Passport Seva Kendra New Delhi. Please keep original documents ready with self-attested photocopies.",
+      "time": 1793028018751,
+      "type": "INFO"
+    },
+    {
+      "id": "ANN-2",
+      "text": "Tatkaal and Senior Citizen applicants enjoy priority queue routing.",
+      "time": 1793029818751,
+      "type": "PRIORITY"
+    }
+  ],
+  "auditLogs": [
+    {
+      "id": "LOG-1793032440758",
+      "time": 1793032440758,
+      "user": "Vikram Malhotra",
+      "action": "TOKEN_CALLED",
+      "details": "Called Token T-102 to Counter A-01"
+    },
+    {
+      "id": "LOG-1793032386082",
+      "time": 1793032386082,
+      "user": "Counter A-01",
+      "action": "FORWARD_TO_B",
+      "details": "Updated Token T-101: FORWARD_TO_B"
+    },
+    {
+      "id": "LOG-1793032083572",
+      "time": 1793032083503,
+      "user": "Reception Kiosk (Officer Raman)",
+      "action": "TOKEN_ISSUED",
+      "details": "Issued TATKAAL Token T-103 for Vikrant Sengupta"
+    },
+    {
+      "id": "LOG-01",
+      "time": 1793029518751,
+      "user": "Reception Kiosk",
+      "action": "TOKEN_ISSUED",
+      "details": "Issued Tatkaal Token T-101 for Aarav Krishnan"
+    },
+    {
+      "id": "LOG-02",
+      "time": 1793031018751,
+      "user": "Vikram Malhotra (A-01)",
+      "action": "TOKEN_CALLED",
+      "details": "Called Token T-101 to Counter A-01"
+    },
+    {
+      "id": "LOG-03",
+      "time": 1793031318751,
+      "user": "Rajeshwar Singh (B-01)",
+      "action": "TOKEN_CALLED",
+      "details": "Called Token S-201 to Counter B-01"
+    },
+    {
+      "id": "LOG-04",
+      "time": 1793031378751,
+      "user": "Harish Chandra (C-01)",
+      "action": "TOKEN_CALLED",
+      "details": "Called Token N-301 to Counter C-01"
+    }
+  ],
+  "slaSettings": {
+    "maxWaitStageA_Mins": 20,
+    "maxWaitStageB_Mins": 15,
+    "maxWaitStageC_Mins": 15,
+    "tatkaalWeightMultiplier": 2.5
+  }
+}
